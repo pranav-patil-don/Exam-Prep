@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Class 10 Science - CyberQuest Academy</title>
+  
+  <!-- Google Fonts & KaTeX -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+
+  <style>
+    :root {
+      --bg-dark: #070913;
+      --panel-bg: rgba(15, 23, 42, 0.65);
+      --panel-border: rgba(99, 102, 241, 0.25);
+      --neon-cyan: #06b6d4;
+      --neon-purple: #a855f7;
+      --neon-pink: #ec4899;
+      --neon-green: #10b981;
+      --neon-amber: #f59e0b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --glow-shadow: 0 0 25px rgba(168, 85, 247, 0.2);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .bg-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background: 
+        radial-gradient(circle at 10% 20%, rgba(168, 85, 247, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(6, 182, 212, 0.15) 0%, transparent 40%),
+        linear-gradient(rgba(7, 9, 19, 0.75), rgba(7, 9, 19, 0.85)),
+        url('https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat fixed;
+      z-index: -2;
+      transition: background-image 0.8s ease-in-out;
+    }
+
+    #particlesCanvas {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      z-index: -1; pointer-events: none;
+    }
+
+    .glass-card {
+      background: var(--panel-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--panel-border);
+      border-radius: 24px;
+      padding: 1.75rem;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(168, 85, 247, 0.4);
+      box-shadow: 0 12px 40px 0 rgba(168, 85, 247, 0.15);
+    }
+
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--neon-cyan), var(--neon-purple), transparent);
+    }
+
+    .modal-overlay {
+      position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+      background: rgba(4, 6, 14, 0.9);
+      backdrop-filter: blur(20px);
+      display: flex; justify-content: center; align-items: center;
+      z-index: 1000;
+    }
+
+    .modal-card {
+      width: 90%; max-width: 440px;
+      text-align: center; border-radius: 28px;
+    }
+
+    .modal-card h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      background: linear-gradient(135deg, #a855f7, #06b6d4);
+      background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    .custom-input {
+      width: 100%; padding: 1rem 1.25rem;
+      border: 1px solid var(--panel-border);
+      background: rgba(7, 9, 19, 0.7);
+      color: white; border-radius: 14px;
+      font-size: 1rem; outline: none; margin-top: 0.5rem;
+      transition: all 0.3s;
+    }
+    .custom-input:focus { border-color: var(--neon-cyan); box-shadow: 0 0 15px rgba(6, 182, 212, 0.4); }
+
+    .hidden { display: none !important; }
+
+    header {
+      background: rgba(7, 9, 19, 0.7);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--panel-border);
+      padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 50;
+    }
+
+    .brand-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.4rem; font-weight: 700;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+      background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+
+    .stat-pill {
+      display: flex; align-items: center; gap: 0.5rem;
+      padding: 0.5rem 1rem; border-radius: 50px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: var(--neon-amber); font-weight: 700; font-size: 0.9rem;
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem; border-radius: 14px; border: none;
+      font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 0.95rem;
+      cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    }
+
+    .btn-cyber {
+      background: linear-gradient(135deg, var(--neon-purple), #7c3aed);
+      color: white; box-shadow: var(--glow-shadow);
+    }
+    .btn-cyber:hover { transform: translateY(-2px); box-shadow: 0 0 30px rgba(168, 85, 247, 0.5); }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--panel-border); color: var(--text-main);
+    }
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.12); border-color: var(--neon-cyan); }
+
+    .app-container {
+      max-width: 1200px; margin: 0 auto; width: 100%;
+      padding: 1.5rem; display: flex; flex-direction: column; gap: 1.5rem;
+    }
+
+    .map-toggle-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 1.5rem; border-radius: 20px;
+    }
+
+    /* SCROLLABLE CHAPTER MAP WRAPPER */
+    .saga-map-wrapper {
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      max-height: 520px;
+      opacity: 1; 
+      overflow-y: auto;
+      overflow-x: hidden;
+      background: radial-gradient(circle at center, rgba(30, 27, 75, 0.7) 0%, rgba(7, 9, 19, 0.95) 100%);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      box-shadow: inset 0 0 50px rgba(168, 85, 247, 0.1), 0 10px 40px rgba(0, 0, 0, 0.6);
+      padding: 2rem 1.5rem;
+      scrollbar-width: thin;
+      scrollbar-color: var(--neon-purple) rgba(15, 23, 42, 0.8);
+    }
+
+    .saga-map-wrapper::-webkit-scrollbar {
+      width: 8px;
+    }
+    .saga-map-wrapper::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.8);
+      border-radius: 10px;
+    }
+    .saga-map-wrapper::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--neon-purple), var(--neon-cyan));
+      border-radius: 10px;
+    }
+
+    .saga-map-wrapper.collapsed {
+      max-height: 0; padding-top: 0; padding-bottom: 0;
+      opacity: 0; margin: 0; border: none; pointer-events: none;
+    }
+
+    .saga-map-header { text-align: center; margin-bottom: 2rem; }
+    .saga-map-header h2 {
+      font-family: 'Space Grotesk', sans-serif; font-size: 1.6rem; font-weight: 700;
+      letter-spacing: 2px;
+      background: linear-gradient(135deg, var(--neon-cyan), #ffffff, var(--neon-purple));
+      background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+    }
+    .saga-map-header p { color: var(--text-muted); font-size: 0.88rem; margin-top: 0.25rem; }
+
+    .saga-path-container { position: relative; max-width: 800px; margin: 0 auto; padding: 1rem 0; }
+    .saga-path-grid { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 2rem; }
+    .saga-node-row { display: flex; width: 100%; }
+    .saga-node-row.left { justify-content: flex-start; padding-left: 10%; }
+    .saga-node-row.center { justify-content: center; }
+    .saga-node-row.right { justify-content: flex-end; padding-right: 10%; }
+
+    .saga-node-card {
+      display: flex; align-items: center; gap: 1.25rem;
+      background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0.85rem 1.25rem; border-radius: 50px; cursor: pointer;
+      backdrop-filter: blur(12px); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5); position: relative;
+      max-width: 340px; width: 100%;
+    }
+
+    .saga-node-card:hover {
+      transform: translateY(-6px) scale(1.03); border-color: var(--neon-cyan);
+      box-shadow: 0 12px 30px rgba(6, 182, 212, 0.35); background: rgba(15, 23, 42, 0.9);
+    }
+
+    .saga-node-card.active {
+      border-color: var(--neon-purple);
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.35), rgba(168, 85, 247, 0.2));
+      box-shadow: 0 0 30px rgba(168, 85, 247, 0.6), inset 0 0 15px rgba(168, 85, 247, 0.3);
+    }
+
+    .saga-node-card.completed {
+      border-color: var(--neon-green); box-shadow: 0 0 20px rgba(16, 185, 129, 0.25);
+    }
+
+    .saga-node-orbit {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: rgba(7, 9, 19, 0.8); border: 2px solid var(--panel-border);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.2rem;
+      color: var(--text-main); flex-shrink: 0; transition: all 0.3s ease; position: relative;
+    }
+
+    .saga-node-card.active .saga-node-orbit {
+      background: linear-gradient(135deg, var(--neon-purple), #7c3aed);
+      border-color: #ffffff; color: #ffffff; box-shadow: 0 0 15px var(--neon-purple);
+    }
+
+    .saga-node-card.completed .saga-node-orbit {
+      background: linear-gradient(135deg, #059669, var(--neon-green));
+      border-color: #ffffff; color: #ffffff;
+    }
+
+    .saga-node-details { display: flex; flex-direction: column; overflow: hidden; }
+    .saga-node-title {
+      font-size: 0.92rem; font-weight: 600; color: var(--text-main);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .saga-node-stars { font-size: 0.85rem; color: var(--neon-amber); margin-top: 2px; letter-spacing: 2px; }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif; font-size: 1.3rem; font-weight: 700;
+      margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.6rem; color: var(--neon-cyan);
+    }
+
+    .points-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+
+    .point-card {
+      background: rgba(7, 9, 19, 0.4); border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 16px; padding: 1rem 1.25rem; font-size: 0.95rem; line-height: 1.6;
+      color: #cbd5e1; transition: transform 0.2s;
+    }
+    .point-card:hover { transform: translateY(-2px); border-color: var(--panel-border); }
+
+    .exam-prep-card {
+      background: rgba(168, 85, 247, 0.04);
+      border: 1px solid rgba(168, 85, 247, 0.2);
+      border-radius: 20px; padding: 1.5rem; margin-bottom: 1.25rem;
+    }
+    .prep-tag {
+      display: inline-block; padding: 0.25rem 0.75rem; border-radius: 50px;
+      font-size: 0.75rem; font-weight: 700; text-transform: uppercase; margin-bottom: 0.5rem;
+    }
+    .prep-tag.high-yield { background: rgba(236, 72, 153, 0.2); color: var(--neon-pink); border: 1px solid rgba(236, 72, 153, 0.4); }
+    .prep-tag.mistake { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); }
+
+    .trend-card {
+      background: radial-gradient(circle at top left, rgba(6, 182, 212, 0.15), rgba(7, 9, 19, 0.6));
+      border: 1px solid var(--neon-cyan);
+      border-radius: 20px; padding: 1.5rem; position: relative;
+    }
+    .trend-badge {
+      position: absolute; top: 1rem; right: 1rem;
+      background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+      color: #fff; font-size: 0.75rem; font-weight: 700; padding: 0.3rem 0.8rem; border-radius: 50px;
+      box-shadow: 0 0 15px rgba(236, 72, 153, 0.4);
+    }
+
+    .pyq-card {
+      background: rgba(245, 158, 11, 0.04);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      border-left: 4px solid var(--neon-amber);
+      padding: 1.5rem; border-radius: 18px; margin-bottom: 1.25rem;
+    }
+    .topper-box {
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px dashed var(--neon-green);
+      border-radius: 14px; padding: 1rem 1.25rem; margin-top: 0.8rem;
+    }
+    .topper-header {
+      font-weight: 700; font-size: 0.85rem; color: var(--neon-green);
+      display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.4rem;
+      text-transform: uppercase; letter-spacing: 1px;
+    }
+
+    .quiz-stats-bar {
+      display: flex; justify-content: space-around;
+      background: rgba(7, 9, 19, 0.6); padding: 1rem;
+      border-radius: 16px; border: 1px solid var(--panel-border); margin-bottom: 1.5rem;
+      font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+    }
+
+    .question-box { font-size: 1.2rem; font-weight: 600; line-height: 1.6; margin-bottom: 1.5rem; color: #fff; }
+    .options-grid { display: grid; grid-template-columns: 1fr; gap: 0.85rem; }
+
+    .option-btn {
+      text-align: left; padding: 1.1rem 1.4rem;
+      background: rgba(15, 23, 42, 0.7); border: 1px solid var(--panel-border);
+      border-radius: 16px; cursor: pointer; font-size: 1rem; font-weight: 500;
+      color: white; transition: all 0.25s;
+    }
+    .option-btn:hover {
+      border-color: var(--neon-purple); background: rgba(168, 85, 247, 0.15); transform: translateX(6px);
+    }
+
+    .review-item { padding: 1.2rem; border-radius: 16px; margin-top: 1rem; background: rgba(7, 9, 19, 0.5); border: 1px solid var(--panel-border); }
+    .review-item.correct { border-color: var(--neon-green); }
+    .review-item.incorrect { border-color: #ef4444; }
+
+    .leaderboard-table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+    .leaderboard-table th, .leaderboard-table td { padding: 1rem; text-align: left; border-bottom: 1px solid var(--panel-border); font-size: 0.95rem; }
+    .leaderboard-table th { color: var(--text-muted); font-family: 'Space Grotesk', sans-serif; text-transform: uppercase; font-size: 0.8rem; }
+
+    @media (max-width: 768px) {
+      .app-container { padding: 0.75rem; }
+      .saga-node-row.left, .saga-node-row.right, .saga-node-row.center { justify-content: center; padding: 0; }
+      header { padding: 1rem; }
+      .points-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-overlay" id="bgOverlay"></div>
+  <canvas id="particlesCanvas"></canvas>
+
+  <div class="modal-overlay hidden" id="nameModal">
+    <div class="glass-card modal-card">
+      <h2>Welcome Adventurer! 🚀</h2>
+      <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem;">Enter your name to unlock your personalized Class 10 Board Science Portal.</p>
+      
+      <form id="nameForm">
+        <input type="text" id="studentName" class="custom-input" placeholder="e.g. Alex Mercer" required>
+        <button type="submit" class="btn btn-cyber" style="width: 100%; margin-top: 1.25rem;">Enter Academy</button>
+      </form>
+    </div>
+  </div>
+
+  <header>
+    <div class="brand-title">
+      <span>✨ CyberQuest Class 10 Science</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 1rem;">
+      <div class="stat-pill" id="streakDisplay">
+        🔥 <span id="streakCount">0</span> Day Streak
+      </div>
+      <div id="userProfileTag" style="font-weight: 700; font-size: 0.9rem; color: var(--neon-cyan);">Student</div>
+    </div>
+  </header>
+
+  <div class="app-container">
+
+    <div class="glass-card map-toggle-bar">
+      <div>
+        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.1rem; color: #fff;">🗺️ Chapter Navigator (Scrollable)</span>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">Scroll through all 13 NCERT Chapters below</p>
+      </div>
+      <button class="btn btn-glass" onclick="toggleMap()">
+        ⚡ Toggle Chapter Map
+      </button>
+    </div>
+
+    <!-- CHAPTER MAP WITH SCROLLBAR -->
+    <div class="glass-card saga-map-wrapper" id="sagaMapWrapper">
+      <div class="saga-map-header">
+        <h2>🌌 Select Chapter Mission</h2>
+        <p>Scroll down to select any chapter in the Class 10 Science syllabus</p>
+      </div>
+      
+      <div class="saga-path-container">
+        <div class="saga-path-grid" id="sagaPath"></div>
+      </div>
+    </div>
+
+    <main style="display: flex; flex-direction: column; gap: 1.5rem;">
+      
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem;">
+        <h1 id="chapterTitle" style="font-family: 'Space Grotesk', sans-serif; font-size: 1.8rem; font-weight: 700; color: #fff;">Select a Mission</h1>
+        <button class="btn btn-glass" onclick="openMap()">🔄 Quick Switch</button>
+      </div>
+
+      <div class="glass-card trend-card">
+        <div class="trend-badge">🔥 Board Trend Prediction</div>
+        <div class="section-title" style="color: var(--neon-cyan);">📊 Board Exam Trend Analysis</div>
+        <div id="trendAnalysisContent"></div>
+      </div>
+
+      <div class="glass-card">
+        <div class="section-title" style="color: var(--neon-pink);">🎯 Targeted Exam Preparation & Marking Hacks</div>
+        <div id="examPrepContainer"></div>
+      </div>
+
+      <div class="glass-card">
+        <div class="section-title">📌 15 High-Yield Exam Concepts</div>
+        <div class="points-grid" id="pointsList"></div>
+      </div>
+
+      <div class="glass-card">
+        <div class="section-title">📝 Board PYQs & Topper Model Answers</div>
+        <div id="pyqContainer"></div>
+      </div>
+
+      <div class="glass-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <div class="section-title" style="margin-bottom: 0.2rem;">⚡ Chapter Mastery Challenge</div>
+            <p style="font-size: 0.88rem; color: var(--text-muted);">Timed board practice test with instant AI analysis.</p>
+          </div>
+          <button class="btn btn-cyber" id="startQuizBtn" onclick="startQuizGame()">Start Assessment</button>
+        </div>
+
+        <div id="quizGameArea" class="hidden">
+          <div class="quiz-stats-bar">
+            <div>Timer: <span id="quizTimer" style="color: var(--neon-cyan);">0.0s</span></div>
+            <div>Question: <span id="quizProgress" style="color: var(--neon-purple);">1 / 5</span></div>
+          </div>
+          <div id="questionDisplay" class="question-box"></div>
+          <div id="optionsDisplay" class="options-grid"></div>
+        </div>
+
+        <div id="quizSummary" class="hidden">
+          <div style="background: rgba(16, 185, 129, 0.1); padding: 1.5rem; border-radius: 18px; border: 1px solid var(--neon-green); text-align: center; margin-bottom: 1.5rem;">
+            <h3 style="color: var(--neon-green); font-size: 1.4rem; font-family: 'Space Grotesk', sans-serif;">Mission Accomplished! 🎉</h3>
+            <p id="finalScoreText" style="font-weight: 700; font-size: 1.2rem; margin-top: 0.5rem;"></p>
+            <p id="finalTimeText" style="color: var(--text-muted); font-size: 0.95rem;"></p>
+            <p id="starsEarnedText" style="font-size: 1.4rem; margin-top: 0.5rem; color: var(--neon-amber);"></p>
+          </div>
+
+          <div style="background: rgba(6, 182, 212, 0.08); border: 1px solid rgba(6, 182, 212, 0.25); border-radius: 18px; padding: 1.5rem; margin-bottom: 1.5rem;">
+            <h3 style="color: var(--neon-cyan); font-family: 'Space Grotesk', sans-serif; margin-bottom: 0.5rem;">💡 AI Diagnostic & Suggestions</h3>
+            <div id="analysisContent"></div>
+          </div>
+
+          <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; margin-bottom: 1rem;">🔍 Answer Breakdown</h3>
+          <div id="reviewContainer"></div>
+
+          <div style="margin-top: 1.5rem; text-align: center;">
+            <button class="btn btn-cyber" onclick="startQuizGame()">🔄 Replay Stage</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+          <div class="section-title" style="margin: 0;">🏆 Stage Leaderboard</div>
+          <button class="btn btn-glass" onclick="resetLeaderboard()" style="font-size: 0.8rem; padding: 0.4rem 0.8rem;">Clear Board</button>
+        </div>
+        <div style="overflow-x: auto;">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Adventurer</th>
+                <th>Score</th>
+                <th>Time</th>
+                <th>Accuracy</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardBody">
+              <tr><td colspan="5" style="text-align: center; color: var(--text-muted);">No records logged for this mission.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    
+    function playSound(type) {
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      if (type === 'click') {
+        osc.frequency.setValueAtTime(400, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.05);
+        gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.05);
+        osc.start(); osc.stop(audioCtx.currentTime + 0.05);
+      } else if (type === 'correct') {
+        osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+        osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.08);
+        gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.2);
+        osc.start(); osc.stop(audioCtx.currentTime + 0.2);
+      } else if (type === 'victory') {
+        osc.frequency.setValueAtTime(440, audioCtx.currentTime);
+        osc.frequency.setValueAtTime(880, audioCtx.currentTime + 0.15);
+        gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+        osc.start(); osc.stop(audioCtx.currentTime + 0.4);
+      }
+    }
+
+    const bgImages = [
+      'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=2000&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1532094349884-543bc11b234d?q=80&w=2000&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2000&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1507499739999-097706ad8914?q=80&w=2000&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1530026405186-ed1f139313f8?q=80&w=2000&auto=format&fit=crop'
+    ];
+
+    let studentName = localStorage.getItem("studentName") || "";
+    let currentChapterIndex = 0;
+    let quizTimerInterval = null;
+    let startTime = 0;
+    let elapsedTime = 0;
+    let currentQuestionIndex = 0;
+    let score = 0;
+
+    let currentShuffledQuestions = [];
+    let userAnswers = [];
+
+    const canvas = document.getElementById('particlesCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2 + 1;
+        this.speedX = Math.random() * 0.4 - 0.2;
+        this.speedY = Math.random() * 0.4 - 0.2;
+        this.color = `rgba(168, 85, 247, ${Math.random() * 0.3 + 0.1})`;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+      }
+      draw() {
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    for (let i = 0; i < 50; i++) particles.push(new Particle());
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => { p.update(); p.draw(); });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    function toggleMap() {
+      playSound('click');
+      document.getElementById("sagaMapWrapper").classList.toggle("collapsed");
+    }
+
+    function openMap() {
+      playSound('click');
+      const map = document.getElementById("sagaMapWrapper");
+      map.classList.remove("collapsed");
+      map.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function closeMap() {
+      document.getElementById("sagaMapWrapper").classList.add("collapsed");
+    }
+
+    // COMPLETE CURRICULUM DATABASE - ALL 13 CHAPTERS WITH FULL SPECIFIC EXAM CONTENT
+    const allChapters = [
+      {
+        id: 1,
+        title: "Chapter 1: Chemical Reactions and Equations",
+        trendAnalysis: {
+          prediction: "High Probability (95% chance): 3-Mark Case-Based Question on Redox reaction identification or thermal vs. photolytic decomposition.",
+          hotTopics: [
+            "Decomposition of Lead Nitrate $Pb(NO_3)_2$ (Brown fumes of $NO_2$) & AgCl in sunlight.",
+            "Identifying Oxidizing vs. Reducing Agents in chemical equations.",
+            "Double Displacement vs. Precipitation reactions (e.g., $Na_2SO_4 + BaCl_2 \\rightarrow BaSO_4 \\downarrow + 2NaCl$)."
+          ],
+          examWeightage: "5 to 6 Marks"
+        },
+        examPrep: [
+          { title: "High-Yield Reaction Color Matrix", content: "Lead Nitrate (White) $\\xrightarrow{\\Delta}$ Lead Oxide (Yellow) + $NO_2$ (Brown fumes). Ferrous Sulfate (Green) $\\xrightarrow{\\Delta}$ Ferric Oxide (Reddish Brown) + $SO_2 + SO_3$.", type: "high-yield" },
+          { title: "Common Marking Trap", content: "Board evaluators dock 1/2 mark for unassigned physical state symbols ($s, l, g, aq$) or unbalanced stoichiometric coefficients.", type: "mistake" }
+        ],
+        points: [
+          "Chemical Reaction: Process in which original substances change properties to form new chemical products.",
+          "Balanced Chemical Equation: Satisfies Law of Conservation of Mass; atoms on LHS equal RHS.",
+          "Combination Reaction: Two or more reactants form a single product ($A + B \\rightarrow AB$).",
+          "Thermal Decomposition: Single reactant breaks down on heating ($CaCO_3 \\xrightarrow{\\Delta} CaO + CO_2$).",
+          "Electrolytic Decomposition: Electricity breaks down compound ($2H_2O \\xrightarrow{elec} 2H_2 + O_2$). Ratio of $H_2:O_2$ is $2:1$ by volume.",
+          "Photolytic Decomposition: Light breaks down compound ($2AgCl \\xrightarrow{sunlight} 2Ag + Cl_2$). Used in black-and-white photography.",
+          "Displacement Reaction: Highly reactive element displaces less reactive element ($Fe + CuSO_4 \\rightarrow FeSO_4 + Cu$).",
+          "Double Displacement: Exchange of ions between two salts to form insoluble precipitate.",
+          "Exothermic Reaction: Heat is liberated along with product formation (e.g., Respiration, Burning of methane).",
+          "Endothermic Reaction: Heat, light, or electricity is absorbed to break bonds (e.g., Photosynthesis, Decomposition).",
+          "Oxidation: Gain of Oxygen OR Loss of Hydrogen OR Loss of Electrons.",
+          "Reduction: Loss of Oxygen OR Gain of Hydrogen OR Gain of Electrons.",
+          "Redox Reaction: Simultaneous oxidation and reduction in a single reaction.",
+          "Reducing Agent: Substance that undergoes oxidation; Oxidizing Agent: Substance that undergoes reduction.",
+          "Corrosion & Rancidity: Oxidation of metals causing rusting ($Fe_2O_3 \\cdot xH_2O$) and oxidation of oils causing foul odor."
+        ],
+        pyqs: [
+          {
+            year: "CBSE 2023 (3 Marks)",
+            question: "Why is respiration considered an exothermic reaction? Write the balanced chemical equation.",
+            topperAnswer: "1. Reason: Respiration involves oxidation of glucose inside cells, releasing energy in the form of ATP.<br>2. Balanced Equation:<br>$$\\text{C}_6\\text{H}_{12}\\text{O}_6(aq) + 6\\text{O}_2(g) \\rightarrow 6\\text{CO}_2(g) + 6\\text{H}_2\\text{O}(l) + \\text{Energy}$$"
+          },
+          {
+            year: "CBSE 2022 (2 Marks)",
+            question: "What color change is observed when green ferrous sulfate crystals are heated in a dry tube?",
+            topperAnswer: "1. Observation: Initial green color ($FeSO_4 \\cdot 7H_2O$) changes to white due to loss of water, then turns reddish-brown ($Fe_2O_3$). Pungent gases $SO_2$ and $SO_3$ are evolved.<br>2. Reaction:<br>$$2\\text{FeSO}_4(s) \\xrightarrow{\\Delta} \\text{Fe}_2\\text{O}_3(s) + \\text{SO}_2(g) + \\text{SO}_3(g)$$"
+          }
+        ],
+        questions: [
+          { question: "When green Ferrous Sulfate crystals are heated, the gas with choking smell of burning sulfur is:", options: ["SO2 and SO3", "NO2 and O2", "CO2 and CO", "H2S"], correctIndex: 0, topic: "Decomposition", explanation: "Ferrous sulfate decomposes to form Fe2O3 along with SO2 and SO3 gases." },
+          { question: "In the reaction CuO + H2 -> Cu + H2O, the oxidizing agent is:", options: ["CuO", "H2", "Cu", "H2O"], correctIndex: 0, topic: "Redox Reactions", explanation: "CuO loses oxygen to become Cu, so CuO is reduced and acts as the oxidizing agent." },
+          { question: "Electrolysis of water yields Hydrogen and Oxygen in volume ratio:", options: ["2:1", "1:2", "1:1", "3:1"], correctIndex: 0, topic: "Electrolysis", explanation: "Water decomposition yields 2 volumes of H2 for every 1 volume of O2." },
+          { question: "Silver chloride turns grey in sunlight due to formation of silver by:", options: ["Photolytic decomposition", "Thermal decomposition", "Displacement", "Oxidation"], correctIndex: 0, topic: "Decomposition", explanation: "Light breaks down 2AgCl into 2Ag (grey) and Cl2 gas." },
+          { question: "Placing an iron nail in copper sulfate solution changes the solution color from blue to:", options: ["Light green", "Yellow", "Colorless", "Red"], correctIndex: 0, topic: "Displacement", explanation: "Iron displaces Cu forming light green Ferrous Sulfate (FeSO4)." }
+        ]
+      },
+      {
+        id: 2,
+        title: "Chapter 2: Acids, Bases and Salts",
+        trendAnalysis: {
+          prediction: "High Probability (90%+): 5-Mark question involving pH scale application, Chlor-Alkali process, or preparation and uses of Plaster of Paris/Bleaching powder.",
+          hotTopics: [
+            "Chlor-Alkali process chemical equations and products formed at Anode ($Cl_2$) and Cathode ($H_2$).",
+            "Water of Crystallization (Gypsum $\\rightarrow$ Plaster of Paris reaction).",
+            "pH application in daily life (Tooth decay, Acid rain, Soil treatment)."
+          ],
+          examWeightage: "6 to 7 Marks"
+        },
+        examPrep: [
+          { title: "Key Salt Formula Master List", content: "Baking Soda: $NaHCO_3$, Washing Soda: $Na_2CO_3 \\cdot 10H_2O$, Bleaching Powder: $CaOCl_2$, POP: $CaSO_4 \\cdot \\frac{1}{2}H_2O$.", type: "high-yield" },
+          { title: "Water of Crystallization Error", content: "Do not forget water of crystallization when writing Washing Soda ($10H_2O$) or Gypsum ($2H_2O$).", type: "mistake" }
+        ],
+        points: [
+          "Acids produce $H^+$ or $H_3O^+$ ions in aqueous solution; sour in taste, turn blue litmus red.",
+          "Bases produce $OH^-$ ions in aqueous solution; bitter in taste, soapy to feel, turn red litmus blue.",
+          "Indicators: Litmus (Natural: Lichen), Phenolphthalein (Synthetic: Pink in base, Colorless in acid), Methyl Orange (Red in acid, Yellow in base).",
+          "Olfactory Indicators: Onion extract, Vanilla, and Clove oil change smell in acidic or basic medium.",
+          "Acid + Metal $\\rightarrow$ Salt + $H_2 \\uparrow$ (Pop sound test for Hydrogen).",
+          "Acid + Metal Carbonate/Bicarbonate $\\rightarrow$ Salt + $H_2O$ + $CO_2 \\uparrow$ ($CO_2$ turns lime water milky).",
+          "Neutralization Reaction: $Acid + Base \\rightarrow Salt + Water$ ($H^+ + OH^- \\rightarrow H_2O$).",
+          "Metallic oxides are basic in nature ($CuO, MgO$); Non-metallic oxides are acidic in nature ($CO_2, SO_2$).",
+          "pH Scale: Ranges from 0 to 14. $pH < 7$ Acidic, $pH = 7$ Neutral, $pH > 7$ Basic.",
+          "Strength of acid/base depends on degree of ionization ($H^+$ or $OH^-$ concentration).",
+          "Tooth Decay starts when mouth $pH < 5.5$ due to acid produced by bacteria degrading sugar.",
+          "Chlor-Alkali Process: Electrolysis of brine ($NaCl(aq)$) gives $NaOH$, $Cl_2$ (at anode), $H_2$ (at cathode).",
+          "Bleaching Powder ($CaOCl_2$): Produced by passing $Cl_2$ over dry slaked lime $Ca(OH)_2$.",
+          "Baking Soda ($NaHCO_3$): Used in antacids and fire extinguishers. On heating gives $Na_2CO_3 + H_2O + CO_2$.",
+          "Plaster of Paris ($CaSO_4 \\cdot \\frac{1}{2}H_2O$): Heating Gypsum ($CaSO_4 \\cdot 2H_2O$) at $373\\text{ K}$ ($100^\\circ\\text{C}$)."
+        ],
+        pyqs: [
+          {
+            year: "CBSE 2023 (3 Marks)",
+            question: "Write the chemical name and formula of Plaster of Paris. How is it prepared from Gypsum?",
+            topperAnswer: "1. Chemical Name: Calcium Sulfate Hemihydrate.<br>2. Formula: $CaSO_4 \\cdot \\frac{1}{2}H_2O$<br>3. Preparation Reaction:<br>$$CaSO_4 \\cdot 2H_2O \\xrightarrow{373\\text{ K}} CaSO_4 \\cdot \\frac{1}{2}H_2O + 1\\frac{1}{2}H_2O$$"
+          }
+        ],
+        questions: [
+          { question: "An aqueous solution turns red litmus paper blue. Excess addition of which solution would reverse the change?", options: ["Hydrochloric Acid", "Baking Powder", "Lime Water", "Ammonium Hydroxide"], correctIndex: 0, topic: "Indicators", explanation: "Red litmus turned blue indicates base. Adding acid (HCl) neutralizes it and reverses color." },
+          { question: "Gas evolved when Sodium Carbonate reacts with dilute HCl turns lime water milky due to formation of:", options: ["CaCO3", "Ca(HCO3)2", "CaO", "CaCl2"], correctIndex: 0, topic: "Carbonates", explanation: "CO2 reacts with lime water Ca(OH)2 to form insoluble white precipitate CaCO3." },
+          { question: "Tooth enamel made of Calcium Phosphate gets corroded when mouth pH falls below:", options: ["5.5", "7.0", "6.5", "8.0"], correctIndex: 0, topic: "pH Application", explanation: "Acidic pH below 5.5 causes degradation of hydroxyapatite in tooth enamel." },
+          { question: "Which chemical compound is formed at anode during Chlor-Alkali process?", options: ["Chlorine gas", "Hydrogen gas", "Sodium Hydroxide", "Oxygen"], correctIndex: 0, topic: "Chlor-Alkali", explanation: "Chlorine gas (Cl2) is liberated at positive anode." },
+          { question: "Plaster of Paris hardens when mixed with water due to conversion into:", options: ["Gypsum", "Quicklime", "Slaked lime", "Calcium carbonate"], correctIndex: 0, topic: "Salts", explanation: "POP absorbs water to reform hard crystalline Gypsum (CaSO4.2H2O)." }
+        ]
+      },
+      {
+        id: 3,
+        title: "Chapter 3: Metals and Non-metals",
+        trendAnalysis: {
+          prediction: "High Probability (90%+): Metallurgy flowchart, Electrolytic Refining diagram, or Amphoteric Oxide reactions.",
+          hotTopics: [
+            "Amphoteric oxides ($Al_2O_3, ZnO$) reacting with both acids and bases.",
+            "Thermite Process ($Fe_2O_3 + 2Al \\rightarrow Al_2O_3 + 2Fe + \\text{Heat}$) used for joining railway tracks.",
+            "Ionic bond formation mechanisms (e.g., $NaCl, MgO$) via electron transfer."
+          ],
+          examWeightage: "7 to 8 Marks"
+        },
+        examPrep: [
+          { title: "Amphoteric Equations Hack", content: "Always memorize both equations: $Al_2O_3 + 6HCl \\rightarrow 2AlCl_3 + 3H_2O$ AND $Al_2O_3 + 2NaOH \\rightarrow 2NaAlO_2 + H_2O$.", type: "high-yield" },
+          { title: "Anode Mud Concept", content: "In electrolytic refining of Copper, impure copper is cathode/anode? Impure copper is ALWAYS the Anode!", type: "mistake" }
+        ],
+        points: [
+          "Physical Properties: Metals are malleable, ductile, sonorous, good conductors of heat/electricity (Best: $Ag, Cu$; Poor: $Pb, Hg$).",
+          "Non-metals: Brittle, non-sonorous, poor conductors (Exception: Graphite conducts; Iodine is lustrous; Diamond is hardest).",
+          "Amphoteric Oxides: Metallic oxides reacting with both acids and bases to produce salt and water ($Al_2O_3, ZnO$).",
+          "Reactivity Series: $K > Na > Ca > Mg > Al > Zn > Fe > Pb > [H] > Cu > Hg > Ag > Au$.",
+          "Sodium and Potassium are stored under kerosene to prevent spontaneous reaction with air/moisture.",
+          "Ionic Compounds: Formed by complete transfer of electrons from metal to non-metal.",
+          "Properties of Ionic Compounds: High melting/boiling points, soluble in water, conduct electricity in molten/aqueous state.",
+          "Occurrence of Metals: Minerals (naturally occurring compounds); Ores (minerals from which metal can be profitably extracted).",
+          "Roasting: Heating sulfide ores strongly in presence of excess air ($2ZnS + 3O_2 \\xrightarrow{\\Delta} 2ZnO + 2SO_2$).",
+          "Calcination: Heating carbonate ores in limited air supply ($ZnCO_3 \\xrightarrow{\\Delta} ZnO + CO_2$).",
+          "Reduction: Metal oxides reduced to metals using Carbon (Coke) or highly reactive metals ($Al, Na$).",
+          "Thermite Process: Reduction of $Fe_2O_3$ using Aluminum powder; highly exothermic, yields liquid iron.",
+          "Electrolytic Refining: Impure metal made Anode, pure metal made Cathode, soluble metal salt used as Electrolyte.",
+          "Corrosion Prevention: Galvanization (coating iron with Zinc), Anodizing, Alloying.",
+          "Alloys: Homogeneous mixture of metal with other metals/non-metals (Steel: $Fe+C$, Brass: $Cu+Zn$, Bronze: $Cu+Sn$, Solder: $Pb+Sn$)."
+        ],
+        pyqs: [
+          {
+            year: "CBSE 2023 (3 Marks)",
+            question: "Define amphoteric oxides. Give two examples with balanced chemical equations for aluminum oxide.",
+            topperAnswer: "1. Definition: Oxides that react with both acids and bases to yield salt and water.<br>2. Acid Reaction: $Al_2O_3 + 6HCl \\rightarrow 2AlCl_3 + 3H_2O$<br>3. Base Reaction: $Al_2O_3 + 2NaOH \\rightarrow 2NaAlO_2 \\text{ (Sodium Aluminate)} + H_2O$"
+          }
+        ],
+        questions: [
+          { question: "Which metal reacts with cold water violently, floating due to H2 bubbles catching fire?", options: ["Sodium", "Calcium", "Magnesium", "Iron"], correctIndex: 0, topic: "Reactivity", explanation: "Sodium reacts vigorously with cold water releasing H2 which catches fire instantly." },
+          { question: "The process of heating sulfide ore strongly in presence of excess air is termed:", options: ["Roasting", "Calcination", "Smelting", "Refining"], correctIndex: 0, topic: "Metallurgy", explanation: "Roasting uses excess oxygen to convert metal sulfides into oxides." },
+          { question: "An alloy of Lead and Tin having a low melting point used for welding electrical wires is:", options: ["Solder", "Brass", "Bronze", "Steel"], correctIndex: 0, topic: "Alloys", explanation: "Solder (Pb + Sn) has low melting point suitable for electrical joints." },
+          { question: "Ionic compounds do not conduct electricity in solid state because:", options: ["Ions are fixed in lattice", "They lack electrons", "They are covalent", "Ions evaporate"], correctIndex: 0, topic: "Bonding", explanation: "In solid state, strong electrostatic forces prevent free movement of ions." },
+          { question: "Which metal is refined electrolytically using its salt solution as electrolyte?", options: ["Copper", "Sodium", "Potassium", "Magnesium"], correctIndex: 0, topic: "Refining", explanation: "Impure copper anode is electrolytically refined to pure cathode copper." }
+        ]
+      },
+      {
+        id: 4,
+        title: "Chapter 4: Carbon and its Compounds",
+        trendAnalysis: {
+          prediction: "High Probability (100% Guaranteed): 5-Mark Question on Esterification/Saponification, Electron Dot Structures, or Homologous Series.",
+          hotTopics: [
+            "Esterification ($CH_3COOH + C_2H_5OH \\xrightarrow{H_2SO_4} CH_3COOC_2H_5$) & Saponification.",
+            "Cleansing action of Soaps (Hydrophilic head + Hydrophobic tail micelle formation).",
+            "Saturated vs. Unsaturated hydrocarbons & Addition reaction (Hydrogenation of oils)."
+          ],
+          examWeightage: "8 to 10 Marks"
+        },
+        examPrep: [
+          { title: "Micelle Diagram Marking Trick", content: "Label Hydrophilic head (Ionic, facing water) and Hydrophobic tail (Carbon chain, facing oil droplet) clearly.", type: "high-yield" },
+          { title: "Esterification Catalyst", content: "Always write Conc. $H_2SO_4$ above reaction arrow; it acts as a crucial dehydrating agent.", type: "mistake" }
+        ],
+        points: [
+          "Covalent Bond: Formed by mutual sharing of electron pairs between atoms; low melting/boiling points, poor conductors.",
+          "Tetravalency & Catenation: Carbon forms 4 bonds and bonds with itself to form long chains/rings.",
+          "Allotropes of Carbon: Diamond (rigid 3D structure), Graphite (hexagonal layers, conducts electricity), Buckminsterfullerene ($C_{60}$).",
+          "Saturated Hydrocarbons (Alkanes): Single $C-C$ bonds, formula $C_nH_{2n+2}$, give clean blue flame.",
+          "Unsaturated Hydrocarbons: Alkenes ($C_nH_{2n}$, double bond), Alkynes ($C_nH_{2n-2}$, triple bond); give yellow smoky flame.",
+          "Functional Groups: $-OH$ (Alcohol), $-CHO$ (Aldehyde), $>C=O$ (Ketone), $-COOH$ (Carboxylic Acid), $-Cl/-Br$ (Halo).",
+          "Homologous Series: Series of compounds with same functional group, differing by $-CH_2-$ unit ($14\\text{ u}$ molecular mass).",
+          "Combustion: Carbon compounds burn in $O_2$ releasing $CO_2 + H_2O + \\text{Heat} + \\text{Light}$.",
+          "Oxidation: Ethanol oxidized to Ethanoic Acid using Alkaline $KMnO_4$ or Acidified $K_2Cr_2O_7$.",
+          "Addition Reaction: Unsaturated hydrocarbons add $H_2$ in presence of $Ni/Pd$ catalyst to form saturated hydrocarbons (Hydrogenation).",
+          "Substitution Reaction: Alkanes react with $Cl_2$ in presence of sunlight replacing Hydrogen atoms.",
+          "Ethanol ($C_2H_5OH$): Reacts with Sodium to give $Na$-ethoxide and $H_2 \\uparrow$; Dehydration with conc. $H_2SO_4$ gives Ethene.",
+          "Ethanoic Acid ($CH_3COOH$): 5-8% solution in water is Vinegar; pure acid freezes at $290\\text{ K}$ (Glacial acetic acid).",
+          "Esterification: Reaction of acid + alcohol gives sweet-smelling Ester ($CH_3COOC_2H_5$).",
+          "Saponification: Alkaline hydrolysis of Ester using $NaOH$ to yield Soap ($CH_3COONa$) and Glycerol."
+        ],
+        pyqs: [
+          {
+            year: "CBSE 2023 (5 Marks)",
+            question: "What is esterification? Write chemical equation. How can ester be converted back to alcohol?",
+            topperAnswer: "1. Definition: Reaction between a carboxylic acid and alcohol in presence of acid catalyst to form sweet smelling ester.<br>2. Equation:<br>$$CH_3COOH + C_2H_5OH \\xrightarrow{\\text{Conc. } H_2SO_4} CH_3COOC_2H_5 + H_2O$$<br>3. Conversion Back (Saponification):<br>$$CH_3COOC_2H_5 + NaOH \\rightarrow CH_3COONa + C_2H_5OH$$"
+          }
+        ],
+        questions: [
+          { question: "Pentane has the molecular formula C5H12. It has how many covalent bonds?", options: ["16 covalent bonds", "12 covalent bonds", "15 covalent bonds", "17 covalent bonds"], correctIndex: 0, topic: "Bonding", explanation: "C5H12 has 4 C-C bonds and 12 C-H bonds = 16 covalent bonds total." },
+          { question: "Which catalyst is utilized in hydrogenation of vegetable oils to form vanaspati ghee?", options: ["Nickel (Ni)", "Iron (Fe)", "Platinum (Pt) alone", "Manganese oxide"], correctIndex: 0, topic: "Addition", explanation: "Nickel or Palladium acts as catalyst for adding hydrogen across double bonds." },
+          { question: "Vinegar is a solution containing what percentage of ethanoic acid in water?", options: ["5% - 8%", "10% - 15%", "20% - 25%", "50%"], correctIndex: 0, topic: "Carboxylic Acids", explanation: "5-8% aqueous solution of ethanoic acid is commercially called vinegar." },
+          { question: "Soaps form insoluble precipitate (scum) in hard water due to reaction with:", options: ["Ca2+ and Mg2+ ions", "Na+ and K+ ions", "Fe3+ ions", "Cl- ions"], correctIndex: 0, topic: "Soaps", explanation: "Hard water calcium and magnesium ions replace sodium in soap to form insoluble scum." },
+          { question: "The functional group present in propanone is:", options: ["Ketone", "Aldehyde", "Alcohol", "Carboxylic Acid"], correctIndex: 0, topic: "Nomenclature", explanation: "Suffix '-one' denotes Ketone functional group (>C=O)." }
+        ]
+      },
+      {
+        id: 5,
+        title: "Chapter 5: Life Processes",
+        trendAnalysis: {
+          prediction: "High Probability (95%+): Detailed 5-Mark question with diagram on Human Digestive System, Heart/Circulation, or Excretory Nephron.",
+          hotTopics: [
+            "Double circulation in human heart with labeled schematic diagram.",
+            "Stomatal opening/closing mechanism (Guard cell turgidity).",
+            "Mechanism of urine formation in Nephron (Selective reabsorption)."
+          ],
+          examWeightage: "9 to 10 Marks"
+        },
+        examPrep: [
+          { title: "Double Circulation Master Trick", content: "Pulmonary Circuit: Right Ventricle $\\rightarrow$ Lungs $\\rightarrow$ Left Atrium. Systemic Circuit: Left Ventricle $\\rightarrow$ Body $\\rightarrow$ Right Atrium.", type: "high-yield" },
+          { title: "Enzyme Location Pitfall", content: "Pepsin acts in Acidic medium (Stomach, HCl); Trypsin acts in Alkaline medium (Small Intestine, Bile salt).", type: "mistake" }
+        ],
+        points: [
+          "Autotrophic Nutrition: Organisms synthesize organic food from $CO_2$ and $H_2O$ using sunlight (Photosynthesis).",
+          "Photosynthesis Equation: $6CO_2 + 12H_2O \\xrightarrow{\\text{Light, Chlorophyll}} C_6H_{12}O_6 + 6H_2O + 6O_2 \\uparrow$.",
+          "Heterotrophic Nutrition: Holozoic (Ingestion/Digestion e.g., Amoeba, Human), Saprophytic (Fungi), Parasitic (Cuscuta, Ticks).",
+          "Alimentary Canal Enzymes: Salivary Amylase (Starch $\\rightarrow$ Sugar), Pepsin (Proteins $\\rightarrow$ Peptones), Lipase (Fats $\\rightarrow$ Fatty acids).",
+          "Bile Juice: Produced by Liver, stored in Gallbladder; emulsifies large fat globules and makes acidic chyme alkaline.",
+          "Respiration: Aerobic (Glucose $\\xrightarrow{\\text{Cytoplasm}} \\text{Pyruvate} \\xrightarrow{\\text{Mitochondria}} CO_2 + H_2O + 38\\text{ ATP}$).",
+          "Anaerobic Respiration: In Yeast (Ethanol + $CO_2 + 2\\text{ ATP}$); In Human Muscle during cramps (Lactic Acid + $2\\text{ ATP}$).",
+          "Human Respiratory System: Alveoli provide massive surface area for gas exchange surrounded by capillary networks.",
+          "Human Heart: 4-chambered (2 Atria, 2 Ventricles) prevents mixing of oxygenated and deoxygenated blood.",
+          "Double Circulation: Blood passes through heart twice in one complete cycle (Pulmonary + Systemic circulation).",
+          "Xylem: Transports water/minerals unidirectionally via root pressure and transpiration pull (Tracheids & Vessels).",
+          "Phloem: Transports photosynthetic products (Sucrose) bidirectionally using ATP energy (Translocation).",
+          "Excretion in Humans: Kidneys filter nitrogenous waste (Urea, Uric Acid) from blood.",
+          "Nephron Structure: Glomerulus (filtration under pressure), Bowman's Capsule, Tubular part (Selective reabsorption of Glucose, Amino acids).",
+          "Dialysis (Artificial Kidney): Machine filtering nitrogenous wastes from patient's blood when kidneys fail."
+        ],
+        pyqs: [
+          {
+            year: "CBSE 2023 (5 Marks)",
+            question: "Draw a schematic diagram of double circulation in human body. Why is separation of right and left side useful?",
+            topperAnswer: "1. Diagram: Clear flowchart showing Heart $\\leftrightarrow$ Lungs (Pulmonary) and Heart $\\leftrightarrow$ Body tissues (Systemic).<br>2. Advantage: Prevents mixing of oxygenated and deoxygenated blood, ensuring highly efficient oxygen delivery required to maintain constant body temperature in warm-blooded birds and mammals."
+          }
+        ],
+        questions: [
+          { question: "Breakdown of pyruvate into Carbon Dioxide, Water and Energy inside cell mitochondria is:", options: ["Aerobic respiration", "Anaerobic respiration", "Fermentation", "Glycolysis"], correctIndex: 0, topic: "Respiration", explanation: "Mitochondrial breakdown of pyruvate requires oxygen (aerobic)." },
+          { question: "Enzyme present in pancreatic juice responsible for digesting proteins in alkaline medium is:", options: ["Trypsin", "Pepsin", "Amylase", "Lipase"], correctIndex: 0, topic: "Digestion", explanation: "Trypsin secreted by pancreas breaks down proteins into peptides." },
+          { question: "Which blood vessel carries oxygenated blood from lungs back to left atrium of heart?", options: ["Pulmonary Vein", "Pulmonary Artery", "Aorta", "Vena Cava"], correctIndex: 0, topic: "Circulation", explanation: "Pulmonary vein is the exception carrying oxygen-rich blood to heart." },
+          { question: "Filter units of human kidneys composed of glomerulus and convoluted tubules are:", options: ["Nephrons", "Neurons", "Alveoli", "Ureters"], correctIndex: 0, topic: "Excretion", explanation: "Nephron is the structural and functional filtration unit of kidney." },
+          { question: "Translocation of food made in leaves to other plant parts occurs through phloem using energy from:", options: ["ATP", "ADP", "Sunlight directly", "Root pressure"], correctIndex: 0, topic: "Plant Transport", explanation: "Phloem loading of sucrose actively consumes energy stored in ATP." }
+        ]
+      },
+      {
+        id: 6,
+        title: "Chapter 6: Control and Coordination",
+        trendAnalysis: {
+          prediction: "High Probability (90%+): 3 or 5-Mark Question on Reflex Arc pathway, Human Brain functional divisions, or Plant Tropisms (Auxin action).",
+          hotTopics: [
+            "Reflex Arc diagram showing Receptor $\\rightarrow$ Sensory Neuron $\\rightarrow$ Relay Neuron $\\rightarrow$ Motor Neuron $\\rightarrow$ Effector.",
+            "Functions of Brain parts: Cerebellum (Balance/Posture), Medulla (Involuntary actions), Cerebrum (Thinking/Memory).",
+            "Plant Hormones: Auxin (bending towards light), Gibberellin (stem growth), Cytokinin (cell division), Abscisic Acid (inhibitor)."
+          ],
+          examWeightage: "6 to 7 Marks"
+        },
+        examPrep: [
+          { title: "Plant Hormone Function Quick Cheat", content: "Growth Promoters: Auxin (Phototropism), Gibberellin (Stem expansion), Cytokinin (Fruits/Seeds division). Growth Inhibitor: Abscisic Acid (Wilting)." , type: "high-yield" },
+          { title: "Synapse Signal Direction", content: "Signal moves strictly from Axon terminal of one neuron to Dendrite of next via chemical neurotransmitters.", type: "mistake" }
+        ],
+        points: [
+          "Neuron Structure: Cell body (Cyton), Dendrites (receive signals), Axon (transmits pulse), Nerve terminal.",
+          "Synapse: Microscopic gap between two neurons where electrical impulse converts to chemical neurotransmitter signal.",
+          "Reflex Action: Rapid, automatic, involuntary response to a stimulus controlled by Spinal Cord.",
+          "Reflex Arc: Pathway: $Receptor \\rightarrow Sensory \\; Neuron \\rightarrow Spinal \\; Cord (Relay) \\rightarrow Motor \\; Neuron \\rightarrow Effector (Muscle)$.",
+          "Central Nervous System (CNS): Brain + Spinal Cord; Peripheral Nervous System (PNS): Cranial + Spinal nerves.",
+          "Human Brain - Forebrain: Cerebrum (Thinking, memory, intelligence, voluntary sensory integration).",
+          "Human Brain - Midbrain & Hindbrain: Controls involuntary actions (blood pressure, salivation, vomiting).",
+          "Hindbrain Divisions: Cerebellum (Posture and body balance), Medulla (Involuntary actions), Pons (Respiration rate).",
+          "Plant Tropisms: Directional growth movements (Phototropism: Light, Geotropism: Gravity, Hydrotropism: Water, Chemotropism: Pollen tube to ovule).",
+          "Nastic Movements: Non-directional growth-independent responses (e.g., Mimosa pudica folding leaves on touch).",
+          "Auxin: Plant hormone promoting cell elongation; diffuses to shaded side causing stem to bend toward light.",
+          "Cytokinins: Promote rapid cell division; present in high concentration in seeds and fruits.",
+          "Abscisic Acid (ABA): Plant growth inhibitor; induces stomatal closure and wilting of leaves.",
+          "Endocrine System: Secretes hormones directly into blood (Thyroid $\\rightarrow$ Thyroxin; Pancreas $\\rightarrow$ Insulin; Adrenal $\\rightarrow$ Adrenalin).",
+          "Feedback Mechanism: Regulates hormone production (e.g., High blood glucose triggers pancreas to release insulin)."
+        ],
+        pyqs: [
+          {
+            year: "CBSE 2023 (3 Marks)",
+            question: "Trace the sequence of events that occur when a bright light is focused on your eyes.",
+            topperAnswer: "1. Stimulus: High intensity light.<br>2. Receptor: Photoreceptors in retina detect light.<br>3. Pathway: Sensory Neuron $\\rightarrow$ Brain/Spinal Cord $\\rightarrow$ Motor Neuron.<br>4. Effector: Iris muscles contract, reducing pupil diameter to protect retina."
+          }
+        ],
+        questions: [
+          { question: "Gap between two adjacent neurons across which chemical signals diffuse is called:", options: ["Synapse", "Dendrite", "Axon", "Impulse"], correctIndex: 0, topic: "Nervous System", explanation: "Synapse is the junction across which chemical neurotransmitters transmit signals." },
+          { question: "Posture and precision of voluntary movements in human body are controlled by:", options: ["Cerebellum", "Cerebrum", "Medulla", "Pons"], correctIndex: 0, topic: "Brain Structure", explanation: "Cerebellum coordinates body balance and precise muscular movements." },
+          { question: "Which plant hormone promotes rapid cell division in fruits and germinating seeds?", options: ["Cytokinin", "Auxin", "Gibberellin", "Abscisic Acid"], correctIndex: 0, topic: "Plant Hormones", explanation: "Cytokinin stimulates active cell division in growth regions." },
+          { question: "Growth of a pollen tube towards the ovule during plant fertilization is an example of:", options: ["Chemotropism", "Phototropism", "Geotropism", "Hydrotropism"], correctIndex: 0, topic: "Tropisms", explanation: "Pollen tube responds to chemical secretions from ovule (chemotropism)." },
+          { question: "Iodine is essential in human diet for synthesis of which endocrine hormone?", options: ["Thyroxin", "Insulin", "Adrenalin", "Growth Hormone"], correctIndex: 0, topic: "Endocrine System", explanation: "Thyroid gland requires iodine to synthesize thyroxin hormone." }
+        ]
+      },
+      {
+        id: 7,
+        title: "Chapter 7: How do Organisms Reproduce?",
+        trendAnalysis: {
+          prediction: "High Probability (95%+): Labeled diagram of Flower (Carpel/Stamen) / Female Reproductive System, or Contraceptive methods 3-marker.",
+          hotTopics: [
+            "Structure of Flower and double fertilization process.",
+            "Asexual reproduction methods (Budding in Hydra/Yeast, Regeneration in Planaria, Spore formation).",
+            "Surgical, Chemical, and Mechanical Contraceptive Methods."
+          ],
+          examWeightage: "7 to 8 Marks"
+        },
+        examPrep: [
+          { title: "Fragmentation vs Regeneration Distinction", content: "Fragmentation occurs naturally in simple multicellular organisms ($Spirogyra$). Regeneration occurs accidentally ($Planaria$).", type: "high-yield" },
+          { title: "Double Fertilization Equation", content: "Syngamy ($Egg + Male \\; gamete \\rightarrow Zygote$) + Triple Fusion ($2 \\; polar \\; nuclei + Male \\; gamete \\rightarrow Endosperm$).", type: "mistake" }
+        ],
+        points: [
+          "DNA Copying: Basic event in reproduction creating accurate cellular machinery with minor variations.",
+          "Importance of Variation: Enables species to adapt to changing environmental niches and survive natural catastrophes.",
+          "Fission: Binary Fission ($Amoeba, Leishmania$ - orientation fixed); Multiple Fission ($Plasmodium$).",
+          "Fragmentation: Organism breaks into smaller pieces, each growing into complete body ($Spirogyra$).",
+          "Regeneration: Ability of specialized cells to rebuild full organism from cut body parts ($Hydra, Planaria$).",
+          "Budding: Outgrowth develops due to repeated cell division, detaches when mature ($Hydra, Yeast$).",
+          "Vegetative Propagation: New plants from root, stem, leaves (e.g., $Bryophyllum$ leaf notches, Layering, Grafting).",
+          "Spore Formation: Thread-like hyphae with knob-like sporangia containing tough spores ($Rhizopus$).",
+          "Sexual Reproduction: Fusion of male and female gametes combining genetic material from two parents.",
+          "Flower Reproduction: Stamen (Male: Anther + Filament); Carpel/Pistil (Female: Stigma + Style + Ovary).",
+          "Pollination: Transfer of pollen grains from Anther to Stigma (Self vs. Cross-pollination via wind/insects).",
+          "Double Fertilization: Syngamy forms Zygote ($2n$); Triple fusion forms Endosperm nucleus ($3n$).",
+          "Male Reproductive System: Testes produce Sperms & Testosterone; Vas deferens carries sperms; Prostate/Seminal glands add fluid.",
+          "Female Reproductive System: Ovaries produce Eggs, Estrogen & Progesterone; Fallopian tube is site of fertilization.",
+          "Contraception Methods: Barrier (Condoms), Chemical (Oral Pills), IUCDs (Copper-T), Surgical (Vasectomy in male, Tubectomy in female)."
+        ],
+        pyqs: [
+          {
+            year: "CBSE 2023 (3 Marks)",
+            question: "What is placenta? Mention its role during pregnancy.",
+            topperAnswer: "1. Definition: Disc-embedded tissue in uterine wall connecting embryo to mother.<br>2. Role 1: Supplies glucose, oxygen, and nutrients from mother to embryo.<br>3. Role 2: Removes metabolic wastes (urea, $CO_2$) generated by embryo into maternal blood stream."
+          }
+        ],
+        questions: [
+          { question: "Binary fission in Leishmania occurs in a definite orientation because of presence of:", options: ["Flagellum", "Cilia", "Pseudopodia", "Cell wall"], correctIndex: 0, topic: "Asexual Reproduction", explanation: "Leishmania has a whip-like flagellum at one end determining longitudinal division axis." },
+          { question: "Planaria can be cut into multiple pieces and each piece regenerates into complete organism by:", options: ["Specialized regenerative cells", "Spore formation", "Budding", "Fragmentation"], correctIndex: 0, topic: "Regeneration", explanation: "Planaria contains specialized stem cells capable of proliferating into all tissue types." },
+          { question: "Site of human egg fertilization by sperm inside female reproductive system is:", options: ["Fallopian Tube (Oviduct)", "Uterus", "Ovary", "Vagina"], correctIndex: 0, topic: "Human Reproduction", explanation: "Fertilization normally takes place in ampulla of Fallopian tube." },
+          { question: "Surgical blocking of vas deferens in human males to prevent sperm transport is:", options: ["Vasectomy", "Tubectomy", "Copper-T placement", "Oral pill"], correctIndex: 0, topic: "Contraception", explanation: "Vasectomy cuts/ligates vas deferens preventing sperms from entering semen." },
+          { question: "In flowering plants, post-fertilization ovary develops into fruit while ovule becomes:", options: ["Seed", "Embryo", "Petal", "Endosperm"], correctIndex: 0, topic: "Plant Reproduction", explanation: "After fertilization, ovules mature into seeds enclosed within fruit." }
+        ]
+      },
+      {
+        id: 8,
+        title: "Chapter 8: Heredity",
+        trendAnalysis: {
+          prediction: "High Probability (100% Guaranteed): Monohybrid/Dihybrid Mendelian Cross genetic diagram or Sex Determination in humans schematic.",
+          hotTopics: [
+            "Mendel’s Monohybrid Cross ($3:1$ phenotypic ratio, $1:2:1$ genotypic ratio).",
+            "Dihybrid Cross $9:3:3:1$ phenotypic ratio in F2 generation.",
+            "Sex determination schematic diagram in human beings ($XX$ female, $XY$ male)."
+          ],
+          examWeightage: "4 to 5 Marks"
+        },
+        examPrep: [
+          { title: "Genotypic Ratio vs Phenotypic Ratio", content: "Monohybrid F2: Phenotypic = 3 Tall : 1 Dwarf. Genotypic = 1 TT : 2 Tt : 1 tt.", type: "high-yield" },
+          { title: "Sex Determination Concept", content: "Father determines sex of child because sperm carries either X or Y chromosome; egg always supplies X.", type: "mistake" }
+        ],
+        points: [
+          "Heredity: Transmission of genetically based traits from parents to offspring.",
+          "Variations: Differences in traits displayed by individuals of same species.",
+          "Mendel’s Choice: Garden Pea ($Pisum \\; sativum$) due to clear contrasting traits, short life cycle, self-pollination.",
+          "Dominant Trait: Expressed even in presence of contrasting allele (e.g., Tall $T$).",
+          "Recessive Trait: Expressed only in homozygous condition (e.g., Dwarf $t$).",
+          "Alleles: Alternative forms of a gene occupying same locus on homologous chromosomes.",
+          "Monohybrid Cross: Inheritance cross involving single trait (e.g., Height: Tall $\\times$ Dwarf).",
+          "F1 Generation: All offspring display Dominant Phenotype (e.g., $100\\%$ Tall $Tt$).",
+          "F2 Generation (Monohybrid): Phenotypic Ratio $3:1$; Genotypic Ratio $1:2:1$ ($TT:Tt:tt$).",
+          "Dihybrid Cross: Cross considering two pairs of contrasting traits (e.g., Round Green $\\times$ Wrinkled Yellow).",
+          "F2 Generation (Dihybrid): Phenotypic Ratio $9:3:3:1$.",
+          "Law of Segregation: Alleles separate during gamete formation; each gamete carries only one allele.",
+          "Law of Independent Assortment: Genes for different traits segregate independently during gamete formation.",
+          "Sex Determination in Humans: Females have $23$ pairs ($XX$); Males have $22$ pairs + $XY$.",
+          "Sex Determination Mechanism: $50\\%$ chance of boy or girl depending on whether $X$ or $Y$ sperm fertilizes $X$ egg."
+        ],
+        pyqs: [
+          {
+            year: "CBSE 2023 (3 Marks)",
+            question: "How is the sex of a newborn child determined in human beings? Explain with a diagram.",
+            topperAnswer: "1. Female Gamete: All eggs carry single $X$ chromosome.<br>2. Male Gamete: $50\\%$ sperms carry $X$, $50\\%$ carry $Y$.<br>3. Cross:<br>Egg ($X$) + Sperm ($X$) $\\rightarrow XX$ (Female Child)<br>Egg ($X$) + Sperm ($Y$) $\\rightarrow XY$ (Male Child)<br>4. Conclusion: Father's sperm determines child's sex."
+          }
+        ],
+        questions: [
+          { question: "Phenotypic ratio obtained in F2 generation of a Mendelian Monohybrid Cross is:", options: ["3:1", "1:2:1", "9:3:3:1", "2:1"], correctIndex: 0, topic: "Monohybrid Cross", explanation: "Monohybrid cross gives 3 dominant physical phenotypes for every 1 recessive." },
+          { question: "Human males possess which combination of sex chromosomes?", options: ["XY", "XX", "YY", "XO"], correctIndex: 0, topic: "Sex Determination", explanation: "Human males have heterogametic XY pair." },
+          { question: "Mendel selected Garden Pea plant for his genetic experiments because it possessed:", options: ["Distinct contrasting traits", "Long lifespan", "Mandatory cross-pollination", "Small seed yields"], correctIndex: 0, topic: "Mendel Experiments", explanation: "Pea plants display clear contrasting characteristics and self-pollinate easily." },
+          { question: "If a round green seeded pea plant (RRyy) is crossed with wrinkled yellow (rrYY), F1 seeds are:", options: ["Round Yellow", "Wrinkled Green", "Round Green", "Wrinkled Yellow"], correctIndex: 0, topic: "Dihybrid Cross", explanation: "Dominant alleles Round (R) and Yellow (Y) combine to give Round Yellow (RrYy)." },
+          { question: "Percentage probability of a human couple having a female child is:", options: ["50%", "25%", "75%", "100%"], correctIndex: 0, topic: "Sex Determination", explanation: "50-50 chance depending on X or Y sperm fusion." }
+        ]
+      },
+      {
+        id: 9,
+        title: "Chapter 9: Light - Reflection and Refraction",
+        trendAnalysis: {
+          prediction: "High Probability (100% Guaranteed): 5-Mark Numerical on Mirror/Lens formula with ray diagram and sign convention.",
+          hotTopics: [
+            "Concave Mirror ray diagrams (specifically object between Pole and Focus forming virtual enlarged image).",
+            "Convex Lens numerical calculating image position $v$, focal length $f$, and magnification $m$.",
+            "Refractive Index numericals ($n = \\frac{c}{v}$ or $n_{21} = \\frac{v_1}{v_2}$) and Snell's Law."
+          ],
+          examWeightage: "9 to 10 Marks"
+        },
+        examPrep: [
+          { title: "Sign Convention Rule", content: "Focal length $f$ of Concave mirror/lens is ALWAYS Negative ($-$). Focal length $f$ of Convex mirror/lens is ALWAYS Positive ($+$).", type: "high-yield" },
+          { title: "Magnification Sign Pitfall", content: "If $m$ is Negative, image is Real & Inverted. If $m$ is Positive, image is Virtual & Erect.", type: "mistake" }
+        ],
+        points: [
+          "Laws of Reflection: Angle of incidence $\\angle i = \\angle r$; Incident ray, reflected ray, and normal lie in same plane.",
+          "Concave Mirror: Converging mirror; forms real inverted images (except when object is between $P$ and $F$ - virtual, erect, enlarged).",
+          "Convex Mirror: Diverging mirror; always forms virtual, erect, diminished images behind mirror. Used as rear-view mirrors.",
+          "Mirror Formula: $\\frac{1}{f} = \\frac{1}{v} + \\frac{1}{u}$ where $u$ is object distance, $v$ is image distance, $f$ is focal length.",
+          "Magnification (Mirror): $m = \\frac{h'}{h} = -\\frac{v}{u}$.",
+          "Refraction: Bending of light ray when passing obliquely from one optical medium to another.",
+          "Laws of Refraction (Snell's Law): $\\frac{\\sin i}{\\sin r} = n_{21} \\text{ (Constant)}$.",
+          "Absolute Refractive Index: $n = \\frac{c}{v}$ ($c = 3 \\times 10^8 \\text{ m/s}$).",
+          "Apparent Depth / Lateral Shift: Refraction through glass slab shifts ray parallel to original direction.",
+          "Convex Lens: Converging lens; thick in middle, thin at edges.",
+          "Concave Lens: Diverging lens; thin in middle; always forms virtual, erect, diminished images.",
+          "Lens Formula: $\\frac{1}{f} = \\frac{1}{v} - \\frac{1}{u}$.",
+          "Magnification (Lens): $m = \\frac{h'}{h} = +\\frac{v}{u}$.",
+          "Power of Lens: $P = \\frac{1}{f \\text{ (in meters)}}$; SI Unit is Dioptre ($D$).",
+          "Power of Combination: $P_{total} = P_1 + P_2 + P_3...$"
+        ],
+        pyqs: [
+          {
+            year: "CBSE 2023 (5 Marks)",
+            question: "A convex lens forms a real and inverted image of a needle at distance of 50 cm. Where is needle placed if image size equals object size? Find Power.",
+            topperAnswer: "1. Analysis: Real image of same size implies object is placed at $2F_1$.<br>2. Object distance $u = -50\\text{ cm}$, Image distance $v = +50\\text{ cm}$.<br>3. Lens formula: $\\frac{1}{f} = \\frac{1}{50} - \\frac{1}{-50} = \\frac{2}{50} \\Rightarrow f = +25\\text{ cm} = +0.25\\text{ m}$.<br>4. Power: $P = \\frac{1}{+0.25} = +4.0\\text{ D}$."
+          }
+        ],
+        questions: [
+          { question: "Power of a concave lens having focal length -20 cm is:", options: ["-5 D", "+5 D", "-2 D", "+0.05 D"], correctIndex: 0, topic: "Power of Lens", explanation: "f = -0.2 m. Power P = 1 / f = 1 / (-0.2) = -5 D." },
+          { question: "Where should an object be placed in front of concave mirror to get virtual erect enlarged image?", options: ["Between Pole and Focus", "At Focus", "At Center of Curvature", "Beyond C"], correctIndex: 0, topic: "Ray Diagrams", explanation: "Object between P and F produces virtual magnified image behind mirror." },
+          { question: "Refractive index of diamond is 2.42. Speed of light in diamond is approximately:", options: ["1.24 x 10^8 m/s", "3.0 x 10^8 m/s", "2.42 x 10^8 m/s", "1.5 x 10^8 m/s"], correctIndex: 0, topic: "Refractive Index", explanation: "v = c / n = (3 x 10^8) / 2.42 = 1.24 x 10^8 m/s." },
+          { question: "Which lens is used to form real image of same size as object?", options: ["Convex Lens (Object at 2F)", "Concave Lens", "Convex Mirror", "Plane Mirror"], correctIndex: 0, topic: "Lenses", explanation: "Placing object at 2F in front of convex lens forms inverted real image at 2F." },
+          { question: "Unit of power of optical lens is:", options: ["Dioptre", "Watt", "Joule", "Meter"], correctIndex: 0, topic: "Lens Power", explanation: "SI unit of optical power is Dioptre (D)." }
+        ]
+      },
+      {
+        id: 10,
+        title: "Chapter 10: Human Eye and Colorful World",
+        trendAnalysis: {
+          prediction: "High Probability (90%+): 3 or 5-Mark Question on Myopia/Hypermetropia correction ray diagrams or Atmospheric Refraction phenomenon.",
+          hotTopics: [
+            "Myopia & Hypermetropia defect causes, near/far point shifts, and ray diagram corrections.",
+            "Prism Dispersion ($VIBGYOR$) and Recombination of white light.",
+            "Atmospheric Refraction phenomena: Twinkling of stars, Advanced sunrise & delayed sunset."
+          ],
+          examWeightage: "5 to 6 Marks"
+        },
+        examPrep: [
+          { title: "Defect Correction Lens Memory Key", content: "MYOPIA = Concave Lens (Diverging). HYPERMETROPIA = Convex Lens (Converging).", type: "high-yield" },
+          { title: "Ray Diagram Ray Error", content: "Always draw arrows on light rays in defect correction diagrams; un-arrowed rays lose full diagram marks.", type: "mistake" }
+        ],
+        points: [
+          "Human Eye Components: Cornea (refraction), Iris (controls pupil size), Pupil (regulates light intake), Ciliary Muscles (adjust focal length).",
+          "Accommodation: Ability of eye lens to adjust focal length using ciliary muscles.",
+          "Near Point: Minimum distance for clear vision without strain ($25\\text{ cm}$ for normal eye); Far Point: Infinity.",
+          "Myopia (Short-sightedness): Nearby objects clear, distant blurry. Image forms in FRONT of retina. Causes: Excessive lens curvature/elongated eyeball.",
+          "Correction of Myopia: Concave Lens of suitable power.",
+          "Hypermetropia (Far-sightedness): Distant objects clear, nearby blurry. Image forms BEHIND retina. Causes: Focal length too long/eyeball too small.",
+          "Correction of Hypermetropia: Convex Lens of suitable power.",
+          "Presbyopia: Old-age defect due to weakening ciliary muscles and hardening lens. Corrected by Bifocal Lenses.",
+          "Prism Dispersion: Splitting of white light into spectrum colors ($VIBGYOR$) due to different wave speeds in glass.",
+          "Red Light bends least (longest wavelength); Violet Light bends most (shortest wavelength).",
+          "Rainbow Formation: Internal reflection, dispersion, and refraction of light in water droplets.",
+          "Atmospheric Refraction: Bending of light due to changing optical density of Earth's air layers.",
+          "Twinkling of Stars: Fluctuating atmospheric refraction of point-sized star light.",
+          "Advanced Sunrise & Delayed Sunset: Apparent shift of Sun position by 2 minutes due to atmospheric refraction.",
+          "Tyndall Effect & Blue Sky: Rayleigh scattering ($Scattering \\propto \\frac{1}{\\lambda^4}$). Short blue waves scatter most."
+        ],
+        pyqs: [
+          {
+            year: "CBSE 2023 (3 Marks)",
+            question: "A person cannot see distinct objects beyond 1.2 m. Name defect and find power of corrective lens.",
+            topperAnswer: "1. Defect: Myopia (Short-sightedness).<br>2. Far point $u = -\\infty$, $v = -1.2\\text{ m} = -120\\text{ cm}$.<br>3. Lens formula: $\\frac{1}{f} = \\frac{1}{-1.2} - \\frac{1}{-\\infty} \\Rightarrow f = -1.2\\text{ m}$.<br>4. Power $P = \\frac{1}{-1.2} = -0.83\\text{ D}$ (Concave lens)."
+          }
+        ],
+        questions: [
+          { question: "Clear vision least distance for a normal young adult eye is:", options: ["25 cm", "2.5 cm", "25 m", "Infinity"], correctIndex: 0, topic: "Eye Vision", explanation: "Standard least distance of distinct vision is 25 cm." },
+          { question: "Defect of vision where image of nearby object is formed behind retina is:", options: ["Hypermetropia", "Myopia", "Presbyopia", "Cataract"], correctIndex: 0, topic: "Eye Defects", explanation: "In hypermetropia, light rays focus behind retina." },
+          { question: "Which color component of white light undergoes maximum deviation through glass prism?", options: ["Violet", "Red", "Green", "Yellow"], correctIndex: 0, topic: "Dispersion", explanation: "Violet has shortest wavelength and bends most." },
+          { question: "Danger signal lights are red because red light undergoes minimum:", options: ["Scattering", "Refraction", "Absorption", "Reflection"], correctIndex: 0, topic: "Scattering", explanation: "Longer red wavelength scatters least through fog/smoke." },
+          { question: "Apparent position of stars fluctuates due to optical phenomenon of:", options: ["Atmospheric Refraction", "Total Internal Reflection", "Dispersion", "Diffraction"], correctIndex: 0, topic: "Refraction", explanation: "Varying air densities cause atmospheric refraction resulting in star twinkling." }
+        ]
+      },
+      {
+        id: 11,
+        title: "Chapter 11: Electricity",
+        trendAnalysis: {
+          prediction: "High Probability (100% Guaranteed): 5-Mark Numerical combining Equivalent Resistance, Ohm's Law, and Joule heating/Power cost.",
+          hotTopics: [
+            "Series ($R_s = R_1 + R_2 + R_3$) and Parallel ($\\frac{1}{R_p} = \\frac{1}{R_1} + \\frac{1}{R_2} + \\frac{1}{R_3}$) combination circuits.",
+            "Factors affecting resistance ($R = \\rho \\frac{l}{A}$) and resistivity numericals.",
+            "Joule's Law of Heating ($H = I^2Rt$) and Commercial energy unit ($1 \\text{ kWh} = 3.6 \\times 10^6 \\text{ J}$)."
+          ],
+          examWeightage: "7 to 8 Marks"
+        },
+        examPrep: [
+          { title: "Resistivity Invariance Trick", content: "Resistivity $\\rho$ depends ONLY on Material & Temperature. Stretching or cutting a wire changes $R$, NOT $\\rho$!", type: "high-yield" },
+          { title: "Commercial Energy Calculation Error", content: "Always convert Power to kW and Time to Hours before multiplying to get kWh energy units.", type: "mistake" }
+        ],
+        points: [
+          "Electric Current: Rate of flow of electric charge $I = \\frac{Q}{t}$; SI unit Ampere ($A$). $1\\text{ A} = 1\\text{ C/s}$.",
+          "Electric Potential Difference: Work done moving unit positive charge $V = \\frac{W}{Q}$; SI unit Volt ($V$).",
+          "Ohm's Law: At constant temperature, $V \\propto I \\Rightarrow V = IR$.",
+          "Resistance: Property opposing flow of charge; SI unit $Ohm$ ($\\Omega$).",
+          "Factors Affecting Resistance: $R \\propto l$, $R \\propto \\frac{1}{A} \\Rightarrow R = \\rho \\frac{l}{A}$.",
+          "Resistivity ($\\rho$): Characteristic property of material; SI unit $\\Omega \\cdot \\text{m}$. Metals low, Insulators high.",
+          "Series Circuit: Current $I$ constant, $V = V_1 + V_2 + V_3$, Equivalent Resistance $R_s = R_1 + R_2 + R_3$.",
+          "Parallel Circuit: Voltage $V$ constant, $I = I_1 + I_2 + I_3$, Equivalent Resistance $\\frac{1}{R_p} = \\frac{1}{R_1} + \\frac{1}{R_2} + \\frac{1}{R_3}$.",
+          "Advantages of Parallel Circuit: Each appliance gets full voltage; independent switches; total resistance decreases.",
+          "Joule's Law of Heating: Heat produced $H = I^2Rt = VIt = \\frac{V^2}{R}t$; SI unit Joule ($J$).",
+          "Applications of Heating Effect: Electric heater, fuse wire (low melting point), incandescent bulb (Tungsten filament).",
+          "Electric Power: Rate of electrical energy consumption $P = VI = I^2R = \\frac{V^2}{R}$; SI unit Watt ($W$).",
+          "Commercial Unit of Energy: $1\\text{ kilowatt-hour (kWh)} = 1\\text{ Unit}$.",
+          "$1\\text{ kWh} = 1000\\text{ W} \\times 3600\\text{ s} = 3.6 \\times 10^6\\text{ Joules}$.",
+          "Ammeter connected in Series (Low resistance); Voltmeter connected in Parallel (High resistance)."
+        ],
+        pyqs: [
+          {
+            year: "CBSE 2023 (5 Marks)",
+            question: "Three resistors 5 ohm, 10 ohm, 30 ohm connected in parallel to 12V battery. Calculate total resistance and total current.",
+            topperAnswer: "1. Equivalent Resistance $R_p$:<br>$$\\frac{1}{R_p} = \\frac{1}{5} + \\frac{1}{10} + \\frac{1}{30} = \\frac{6 + 3 + 1}{30} = \\frac{10}{30} = \\frac{1}{3} \\Omega \\Rightarrow R_p = 3 \\Omega$$<br>2. Total Current $I$:<br>$$I = \\frac{V}{R_p} = \\frac{12\\text{ V}}{3 \\Omega} = 4\\text{ Amperes}$$"
+          }
+        ],
+        questions: [
+          { question: "If length of a cylindrical wire is doubled keeping radius same, its resistance becomes:", options: ["Doubled", "Four times", "Halved", "Unchanged"], correctIndex: 0, topic: "Resistance", explanation: "R is directly proportional to length l, so doubling l doubles R." },
+          { question: "Commercial unit of electrical energy 1 kWh equals how many Joules?", options: ["3.6 x 10^6 J", "3.6 x 10^5 J", "1000 J", "3600 J"], correctIndex: 0, topic: "Electric Energy", explanation: "1 kWh = 1000 W x 3600 s = 3.6 x 10^6 Joules." },
+          { question: "How are ammeter and voltmeter connected in an electric circuit to measure parameters across resistor?", options: ["Ammeter in Series, Voltmeter in Parallel", "Both in Series", "Both in Parallel", "Ammeter in Parallel, Voltmeter in Series"], correctIndex: 0, topic: "Circuit Measuring", explanation: "Ammeters connect in series to measure current; Voltmeters connect in parallel to measure potential difference." },
+          { question: "Three 6 ohm resistors connected in parallel give an equivalent total resistance of:", options: ["2 ohm", "18 ohm", "3 ohm", "1 ohm"], correctIndex: 0, topic: "Parallel Circuit", explanation: "1/Rp = 1/6 + 1/6 + 1/6 = 3/6 = 1/2 -> Rp = 2 ohms." },
+          { question: "Heat generated in a resistor of resistance R carrying current I for time t is given by:", options: ["H = I^2 R t", "H = I R^2 t", "H = I R t", "H = I^2 R / t"], correctIndex: 0, topic: "Joule Heating", explanation: "Joule's Law formula is H = I^2 * R * t." }
+        ]
+      },
+      {
+        id: 12,
+        title: "Chapter 12: Magnetic Effects of Electric Current",
+        trendAnalysis: {
+          prediction: "High Probability (95%+): 3 or 5-Mark Question on Solenoid magnetic field lines pattern or Fleming's Left-Hand Rule application.",
+          hotTopics: [
+            "Magnetic field lines around a straight current conductor, circular loop, and Solenoid.",
+            "Fleming's Left-Hand Rule (Force on current carrying conductor in magnetic field).",
+            "Domestic Electric Circuits (Earth wire role, Short circuit vs. Overloading, Fuse function)."
+          ],
+          examWeightage: "5 to 6 Marks"
+        },
+        examPrep: [
+          { title: "Fleming's Left-Hand Rule Trick", content: "Thumb = Motion/Force, Forefinger = Magnetic Field, Center finger = Current. (M-F-C = Mother, Father, Child).", type: "high-yield" },
+          { title: "Solenoid Field Trap", content: "Field lines INSIDE a solenoid are parallel straight lines, indicating a UNIFORM magnetic field.", type: "mistake" }
+        ],
+        points: [
+          "Hans Christian Oersted discovered magnetic effect of electric current using a compass needle.",
+          "Magnetic Field Lines: Emerge from North Pole, enter South Pole outside magnet; parallel straight lines inside.",
+          "Properties of Field Lines: Form continuous closed loops; NEVER intersect each other (otherwise two directions at one point).",
+          "Right-Hand Thumb Rule: Thumb points in current direction; curled fingers give direction of magnetic field lines.",
+          "Field pattern of Straight Conductor: Concentric circles whose radius increases with distance from wire.",
+          "Solenoid: Long coil of many circular turns of insulated copper wire; field inside is uniform (like bar magnet).",
+          "Electromagnet: Soft iron core placed inside a current-carrying solenoid; temporary magnetism.",
+          "Force on Current-Carrying Conductor: Maximum when conductor is perpendicular ($\\theta = 90^\\circ$) to magnetic field.",
+          "Fleming's Left-Hand Rule: Stretch Thumb, Forefinger, Middle finger mutually perpendicular. Forefinger = Field, Middle = Current, Thumb = Force/Motion.",
+          "Domestic Wire Colors: Live Wire (Red/Brown, $220\\text{ V}$); Neutral Wire (Black/Blue, $0\\text{ V}$); Earth Wire (Green/Yellow).",
+          "Earth Wire: Low resistance safety path diverting leakage current into earth to prevent fatal electrical shocks.",
+          "Short Circuiting: Occurs when live wire and neutral wire come in direct contact due to damaged insulation.",
+          "Overloading: Occurs when too many high-power electrical appliances are connected to a single socket simultaneously.",
+          "Electric Fuse: Safety device with low melting point wire connected in series with live wire; melts to break circuit during excess current.",
+          "MCB (Miniature Circuit Breaker): Automatically switches off circuit during overload or short circuit."
+        ],
+        pyqs: [
+          {
+            year: "CBSE 2023 (3 Marks)",
+            question: "State Fleming's Left-Hand Rule. What is the role of Earth wire in domestic appliances?",
+            topperAnswer: "1. Fleming's Left-Hand Rule: Stretch forefinger, middle finger, and thumb of left hand mutually perpendicular. Forefinger points in direction of Magnetic Field, Middle finger in direction of Current, then Thumb points in direction of Motion/Force.<br>2. Earth Wire Role: Connects metallic casing of appliance to earth. In case of insulation breakdown, leakage current flows directly into earth, protecting user from severe electric shock."
+          }
+        ],
+        questions: [
+          { question: "Pattern of magnetic field lines inside a current carrying long solenoid is:", options: ["Parallel straight lines", "Concentric circles", "Elliptical loops", "Parabolic"], correctIndex: 0, topic: "Solenoids", explanation: "Field inside solenoid is uniform represented by parallel straight lines." },
+          { question: "According to Fleming's Left-Hand Rule, forefinger indicates direction of:", options: ["Magnetic Field", "Current", "Force/Motion", "Induced Current"], correctIndex: 0, topic: "Fleming Rule", explanation: "Forefinger points toward Magnetic Field direction." },
+          { question: "Safety device connected in series with live wire having low melting point is:", options: ["Fuse", "Voltmeter", "Ammeter", "Generator"], correctIndex: 0, topic: "Circuit Safety", explanation: "Fuse melts when excess current passes, opening the circuit safely." },
+          { question: "Direct contact between live wire and neutral wire causing heavy current surge is called:", options: ["Short Circuit", "Overloading", "Earthing", "Induction"], correctIndex: 0, topic: "Circuit Faults", explanation: "Zero resistance contact between live and neutral is short circuiting." },
+          { question: "Color insulation of Earth wire in standard domestic wiring is:", options: ["Green or Yellow", "Red", "Black", "Blue"], correctIndex: 0, topic: "Wiring Standards", explanation: "Earth wire is standard color-coded Green or Yellow." }
+        ]
+      },
+      {
+        id: 13,
+        title: "Chapter 13: Our Environment",
+        trendAnalysis: {
+          prediction: "High Probability (95%+): 3 or 5-Mark Question on 10% Law energy pyramid calculation, Biological Magnification, or Ozone depletion.",
+          hotTopics: [
+            "Lindeman’s 10% Law of energy transfer across trophic levels numericals.",
+            "Biological Magnification of non-biodegradable pesticides ($DDT$) in food chains.",
+            "Ozone layer formation ($O_2 \\xrightarrow{UV} O + O \\rightarrow O_3$) and depletion by $CFCs$."
+          ],
+          examWeightage: "4 to 5 Marks"
+        },
+        examPrep: [
+          { title: "10% Energy Transfer Calculation", content: "Producers convert ONLY 1% solar energy! From Producers onward, apply 10% transfer per trophic step.", type: "high-yield" },
+          { title: "Biomagnification Concentration Peak", content: "Concentration of toxic chemicals is ALWAYS HIGHEST at the TOP trophic level (Apex predator/Human).", type: "mistake" }
+        ],
+        points: [
+          "Ecosystem: Structural and functional unit comprising biotic (living) and abiotic (non-living) components.",
+          "Producers (Autotrophs): Synthesize organic food using solar energy (Plants, Blue-green algae).",
+          "Consumers (Heterotrophs): Herbivores (Primary), Carnivores (Secondary), Omnivores, Parasites.",
+          "Decomposers: Microorganisms (Bacteria, Fungi) breaking down complex organic matter into inorganic nutrients.",
+          "Food Chain: Unidirectional flow of energy from one organism to another ($Producer \\rightarrow Herbivore \\rightarrow Carnivore$).",
+          "Food Web: Interconnected network of multiple food chains operating in an ecosystem.",
+          "Trophic Levels: Step or level in food chain ($T_1$: Producers, $T_2$: Herbivores, $T_3$: Carnivores).",
+          "Lindeman's 10% Law: Only $10\\%$ of energy is transferred to next higher trophic level; $90\\%$ lost as heat/metabolism.",
+          "Producers capture only $1\\%$ of solar energy striking leaves and convert it into chemical food energy.",
+          "Biological Magnification: Progressive accumulation of non-biodegradable chemicals ($DDT$) at higher trophic levels.",
+          "Ozone Layer ($O_3$): Present in Stratosphere; shields Earth from harmful solar Ultraviolet ($UV$) radiation.",
+          "Ozone Formation: $O_2 \\xrightarrow{UV} O + O$ and $O + O_2 \\rightarrow O_3$.",
+          "Ozone Depletion: Chlorofluorocarbons ($CFCs$) release active Chlorine atoms breaking down $O_3$ molecules.",
+          "UNEP Agreement (1987): Mandated freezing of $CFC$ production at 1986 levels.",
+          "Biodegradable vs. Non-biodegradable: Biodegradable broken down by biological enzymes; Non-biodegradable persist permanently."
+        ],
+        pyqs: [
+          {
+            year: "CBSE 2023 (3 Marks)",
+            question: "Calculate energy available to hawks if 20,000 J solar energy falls on green plants in food chain: Plants -> Mice -> Snakes -> Hawks.",
+            topperAnswer: "1. Solar Energy = $20,000\\text{ J}$.<br>2. Plant conversion ($1\\%$ of solar energy) = $1\\% \\times 20,000\\text{ J} = 200\\text{ J}$.<br>3. Mice ($10\\%$ of Plants) = $10\\% \\times 200\\text{ J} = 20\\text{ J}$.<br>4. Snakes ($10\\%$ of Mice) = $10\\% \\times 20\\text{ J} = 2\\text{ J}$.<br>5. Hawks ($10\\%$ of Snakes) = $10\\% \\times 2\\text{ J} = 0.2\\text{ Joules}$."
+          }
+        ],
+        questions: [
+          { question: "According to 10% law, if 1000 J energy is available at producer level, energy at tertiary consumer level is:", options: ["1 J", "10 J", "100 J", "0.1 J"], correctIndex: 0, topic: "10% Law", explanation: "Producer=1000J -> Primary=100J -> Secondary=10J -> Tertiary=1J." },
+          { question: "Maximal concentration of non-biodegradable pesticide DDT accumulates at which trophic level?", options: ["Top Consumer (Human/Hawk)", "Producers", "Herbivores", "Primary Consumers"], correctIndex: 0, topic: "Biomagnification", explanation: "Biological magnification reaches peak concentration in apex carnivores." },
+          { question: "Synthetic chemical compound primarily responsible for ozone layer depletion in stratosphere is:", options: ["Chlorofluorocarbons (CFCs)", "Carbon dioxide", "Methane", "Nitrous oxide"], correctIndex: 0, topic: "Ozone Layer", explanation: "CFCs used in refrigeration break down protective stratospheric ozone molecules." },
+          { question: "Organisms converting organic dead waste matter into simple inorganic nutrients in soil are:", options: ["Decomposers", "Producers", "Herbivores", "Parasites"], correctIndex: 0, topic: "Ecosystem Roles", explanation: "Decomposers (bacteria/fungi) recycle nutrients back to ecosystem." },
+          { question: "Percentage of total solar energy falling on green leaves converted into chemical food energy is:", options: ["1%", "10%", "50%", "100%"], correctIndex: 0, topic: "Energy Flow", explanation: "Plants absorb and fix only about 1% of total incident sunlight." }
+        ]
+      }
+    ];
+
+    function initApp() {
+      const nameModal = document.getElementById("nameModal");
+      if (!studentName) {
+        nameModal.classList.remove("hidden");
+      } else {
+        nameModal.classList.add("hidden");
+        document.getElementById("userProfileTag").textContent = studentName;
+      }
+
+      updateStreak();
+      renderSagaMap();
+      loadChapter(0);
+    }
+
+    document.getElementById("nameForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("studentName").value.trim();
+      if (input) {
+        studentName = input;
+        localStorage.setItem("studentName", studentName);
+        document.getElementById("userProfileTag").textContent = studentName;
+        document.getElementById("nameModal").classList.add("hidden");
+      }
+    });
+
+    function updateStreak() {
+      const lastActive = localStorage.getItem("lastActiveDate");
+      let streak = parseInt(localStorage.getItem("studyStreak") || "0");
+      const today = new Date().toDateString();
+
+      if (lastActive) {
+        const lastDate = new Date(lastActive);
+        const currentDate = new Date(today);
+        const diffDays = Math.round((currentDate - lastDate) / (1000 * 60 * 60 * 24));
+
+        if (diffDays === 1) streak += 1;
+        else if (diffDays > 1) streak = 1;
+      } else {
+        streak = 1;
+      }
+
+      localStorage.setItem("studyStreak", streak.toString());
+      localStorage.setItem("lastActiveDate", today);
+      document.getElementById("streakCount").textContent = streak.toString();
+    }
+
+    function renderSagaMap() {
+      const sagaPathEl = document.getElementById("sagaPath");
+      sagaPathEl.innerHTML = "";
+      const starsData = JSON.parse(localStorage.getItem("chapterStars") || "{}");
+
+      const alignments = ['left', 'center', 'right', 'center'];
+
+      allChapters.forEach((ch, idx) => {
+        const alignClass = alignments[idx % alignments.length];
+        
+        const rowEl = document.createElement("div");
+        rowEl.className = `saga-node-row ${alignClass}`;
+
+        const starsEarned = starsData[ch.id] || 0;
+        const isCompleted = starsEarned > 0;
+        const isActive = idx === currentChapterIndex;
+
+        const shortTitle = ch.title.replace(/^Chapter \d+:\s*/, '');
+
+        const card = document.createElement("div");
+        card.className = `saga-node-card ${isActive ? 'active' : ''} ${isCompleted ? 'completed' : ''}`;
+        card.innerHTML = `
+          <div class="saga-node-orbit">${ch.id}</div>
+          <div class="saga-node-details">
+            <div class="saga-node-title">${shortTitle}</div>
+            <div class="saga-node-stars">${'★'.repeat(starsEarned)}${'☆'.repeat(3 - starsEarned)}</div>
+          </div>
+        `;
+
+        card.onclick = () => {
+          playSound('click');
+          currentChapterIndex = idx;
+          renderSagaMap();
+          loadChapter(idx);
+          closeMap();
+        };
+
+        rowEl.appendChild(card);
+        sagaPathEl.appendChild(rowEl);
+      });
+    }
+
+    function loadChapter(idx) {
+      const ch = allChapters[idx];
+      document.getElementById("chapterTitle").textContent = ch.title;
+      
+      const bgImg = bgImages[idx % bgImages.length];
+      document.getElementById("bgOverlay").style.backgroundImage = `
+        radial-gradient(circle at 10% 20%, rgba(168, 85, 247, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(6, 182, 212, 0.15) 0%, transparent 40%),
+        linear-gradient(rgba(7, 9, 19, 0.75), rgba(7, 9, 19, 0.85)),
+        url('${bgImg}')`;
+
+      const trend = ch.trendAnalysis;
+      document.getElementById("trendAnalysisContent").innerHTML = `
+        <div style="font-weight: 700; color: #fff; margin-bottom: 0.5rem; font-size: 1.05rem;">
+          🎯 Expected Chapter Weightage: <span style="color: var(--neon-amber);">${trend.examWeightage}</span>
+        </div>
+        <p style="color: #cbd5e1; font-size: 0.95rem; margin-bottom: 0.8rem; line-height: 1.5;">
+          <strong>AI Analysis:</strong> ${trend.prediction}
+        </p>
+        <div style="font-weight: 600; color: var(--neon-purple); font-size: 0.9rem; margin-bottom: 0.4rem;">🔥 High Probability Topics:</div>
+        <ul style="padding-left: 1.2rem; color: var(--text-muted); font-size: 0.9rem;">
+          ${trend.hotTopics.map(item => `<li style="margin-bottom: 0.2rem;">${item}</li>`).join('')}
+        </ul>
+      `;
+
+      document.getElementById("examPrepContainer").innerHTML = ch.examPrep.map(prep => `
+        <div class="exam-prep-card">
+          <span class="prep-tag ${prep.type}">${prep.type === 'high-yield' ? '⭐ High Yield Strategy' : '⚠️ Pitfall Warning'}</span>
+          <h4 style="color: #fff; font-size: 1.05rem; margin-bottom: 0.3rem;">${prep.title}</h4>
+          <p style="color: #cbd5e1; font-size: 0.92rem; line-height: 1.5;">${prep.content}</p>
+        </div>
+      `).join("");
+
+      document.getElementById("pointsList").innerHTML = ch.points.map(p => `
+        <div class="point-card">${p}</div>
+      `).join("");
+
+      document.getElementById("pyqContainer").innerHTML = ch.pyqs.map(p => `
+        <div class="pyq-card">
+          <div style="font-weight: 700; color: var(--neon-amber); font-size: 0.8rem; text-transform: uppercase;">${p.year}</div>
+          <div style="font-weight: 600; color: #fff; margin: 0.4rem 0; font-size: 1.05rem;">Q: ${p.question}</div>
+          
+          <div class="topper-box">
+            <div class="topper-header">🏆 CBSE Topper Model Answer Structure</div>
+            <div style="color: #e2e8f0; font-size: 0.92rem; line-height: 1.6;">${p.topperAnswer}</div>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("quizGameArea").classList.add("hidden");
+      document.getElementById("quizSummary").classList.add("hidden");
+      document.getElementById("startQuizBtn").classList.remove("hidden");
+
+      renderLeaderboard();
+      renderMath();
+    }
+
+    function shuffleArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function prepareShuffledQuiz(chapter) {
+      return shuffleArray(chapter.questions).map(q => {
+        const optionsWithMeta = q.options.map((opt, originalIdx) => ({
+          text: opt,
+          isCorrect: originalIdx === q.correctIndex
+        }));
+        const shuffledOpts = shuffleArray(optionsWithMeta);
+        
+        return {
+          question: q.question,
+          options: shuffledOpts.map(o => o.text),
+          correctIndex: shuffledOpts.findIndex(o => o.isCorrect),
+          topic: q.topic || "General Concept",
+          explanation: q.explanation || "Review chapter notes for details."
+        };
+      });
+    }
+
+    function startQuizGame() {
+      playSound('click');
+      const chapter = allChapters[currentChapterIndex];
+      currentShuffledQuestions = prepareShuffledQuiz(chapter);
+      userAnswers = [];
+
+      document.getElementById("startQuizBtn").classList.add("hidden");
+      document.getElementById("quizGameArea").classList.remove("hidden");
+      document.getElementById("quizSummary").classList.add("hidden");
+
+      currentQuestionIndex = 0;
+      score = 0;
+      startTime = Date.now();
+      
+      quizTimerInterval = setInterval(() => {
+        elapsedTime = ((Date.now() - startTime) / 1000).toFixed(1);
+        document.getElementById("quizTimer").textContent = `${elapsedTime}s`;
+      }, 100);
+
+      renderGameQuestion();
+    }
+
+    function renderGameQuestion() {
+      if (currentQuestionIndex >= currentShuffledQuestions.length) {
+        endQuizGame();
+        return;
+      }
+
+      document.getElementById("quizProgress").textContent = `${currentQuestionIndex + 1} / ${currentShuffledQuestions.length}`;
+      const q = currentShuffledQuestions[currentQuestionIndex];
+      
+      document.getElementById("questionDisplay").textContent = `${currentQuestionIndex + 1}. ${q.question}`;
+      const optionsGrid = document.getElementById("optionsDisplay");
+      optionsGrid.innerHTML = "";
+
+      q.options.forEach((opt, oIdx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = opt;
+        btn.onclick = () => handleOptionSelect(oIdx);
+        optionsGrid.appendChild(btn);
+      });
+
+      renderMath();
+    }
+
+    function handleOptionSelect(selectedIndex) {
+      const q = currentShuffledQuestions[currentQuestionIndex];
+      const isCorrect = selectedIndex === q.correctIndex;
+      if (isCorrect) {
+        score++;
+        playSound('correct');
+      } else {
+        playSound('click');
+      }
+
+      userAnswers.push({
+        question: q.question,
+        options: q.options,
+        selectedIndex: selectedIndex,
+        correctIndex: q.correctIndex,
+        isCorrect: isCorrect,
+        topic: q.topic,
+        explanation: q.explanation
+      });
+
+      currentQuestionIndex++;
+      renderGameQuestion();
+    }
+
+    function endQuizGame() {
+      clearInterval(quizTimerInterval);
+      playSound('victory');
+
+      document.getElementById("quizGameArea").classList.add("hidden");
+      document.getElementById("quizSummary").classList.remove("hidden");
+      document.getElementById("startQuizBtn").classList.remove("hidden");
+
+      const totalQuestions = currentShuffledQuestions.length;
+      const accuracy = ((score / totalQuestions) * 100).toFixed(0);
+
+      let stars = 0;
+      if (accuracy >= 80) stars = 3;
+      else if (accuracy >= 50) stars = 2;
+      else if (accuracy >= 30) stars = 1;
+
+      const chapterId = allChapters[currentChapterIndex].id;
+      let starsData = JSON.parse(localStorage.getItem("chapterStars") || "{}");
+      if ((starsData[chapterId] || 0) < stars) {
+        starsData[chapterId] = stars;
+        localStorage.setItem("chapterStars", JSON.stringify(starsData));
+      }
+
+      document.getElementById("finalScoreText").textContent = `Final Score: ${score} / ${totalQuestions} (${accuracy}%)`;
+      document.getElementById("finalTimeText").textContent = `Completion Time: ${elapsedTime}s`;
+      document.getElementById("starsEarnedText").textContent = `Earned: ${'⭐'.repeat(stars)} (${stars}/3 Stars)`;
+
+      renderAnalysisAndReview();
+
+      saveLeaderboardScore(chapterId, {
+        studentName: studentName || "Adventurer",
+        score: score,
+        accuracy: parseFloat(accuracy),
+        timeSpent: parseFloat(elapsedTime)
+      });
+
+      renderSagaMap();
+      renderLeaderboard();
+    }
+
+    function renderAnalysisAndReview() {
+      const analysisEl = document.getElementById("analysisContent");
+      const reviewEl = document.getElementById("reviewContainer");
+
+      const weakTopics = {};
+      userAnswers.forEach(ans => {
+        if (!ans.isCorrect) weakTopics[ans.topic] = (weakTopics[ans.topic] || 0) + 1;
+      });
+
+      const weakTopicKeys = Object.keys(weakTopics);
+      if (weakTopicKeys.length > 0) {
+        analysisEl.innerHTML = `
+          <p style="font-weight: 600; color: #fff;">Topics requiring revision:</p>
+          <ul style="padding-left: 1.2rem; margin-top: 0.5rem; color: var(--text-muted);">
+            ${weakTopicKeys.map(t => `<li>Focus on <strong>${t}</strong> (${weakTopics[t]} missed).</li>`).join('')}
+          </ul>
+        `;
+      } else {
+        analysisEl.innerHTML = `<p style="color: var(--neon-green); font-weight: 600;">Outstanding! Complete mastery achieved for this lesson.</p>`;
+      }
+
+      reviewEl.innerHTML = userAnswers.map((ans, idx) => `
+        <div class="review-item ${ans.isCorrect ? 'correct' : 'incorrect'}">
+          <div style="font-weight: 700; color: ${ans.isCorrect ? 'var(--neon-green)' : '#ef4444'}; font-size: 0.85rem;">
+            ${ans.isCorrect ? '✓ CORRECT' : '✗ INCORRECT'} (${ans.topic})
+          </div>
+          <div style="font-weight: 600; color: #fff; margin: 0.4rem 0;">${idx + 1}. ${ans.question}</div>
+          <div style="font-size: 0.9rem;">Your Selection: <span style="color: ${ans.isCorrect ? 'var(--neon-green)' : '#ef4444'}; font-weight: 600;">${ans.options[ans.selectedIndex]}</span></div>
+          ${!ans.isCorrect ? `<div style="font-size: 0.9rem; color: var(--neon-green); margin-top: 0.2rem;">Correct Answer: ${ans.options[ans.correctIndex]}</div>` : ''}
+          <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem; border-top: 1px dashed var(--panel-border); padding-top: 0.4rem;">${ans.explanation}</div>
+        </div>
+      `).join("");
+
+      renderMath();
+    }
+
+    function saveLeaderboardScore(chapterId, entry) {
+      let leaderboards = JSON.parse(localStorage.getItem("chapterLeaderboards") || "{}");
+      if (!leaderboards[chapterId]) leaderboards[chapterId] = [];
+
+      leaderboards[chapterId].push(entry);
+      leaderboards[chapterId].sort((a, b) => b.score - a.score || a.timeSpent - b.timeSpent);
+      leaderboards[chapterId] = leaderboards[chapterId].slice(0, 10);
+
+      localStorage.setItem("chapterLeaderboards", JSON.stringify(leaderboards));
+    }
+
+    function resetLeaderboard() {
+      if (confirm("Reset leaderboard entries for this chapter?")) {
+        let leaderboards = JSON.parse(localStorage.getItem("chapterLeaderboards") || "{}");
+        delete leaderboards[allChapters[currentChapterIndex].id];
+        localStorage.setItem("chapterLeaderboards", JSON.stringify(leaderboards));
+        renderLeaderboard();
+      }
+    }
+
+    function renderLeaderboard() {
+      const chapterId = allChapters[currentChapterIndex].id;
+      const leaderboards = JSON.parse(localStorage.getItem("chapterLeaderboards") || "{}");
+      const scores = leaderboards[chapterId] || [];
+      const tbody = document.getElementById("leaderboardBody");
+
+      if (scores.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--text-muted);">No records logged for this mission.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = scores.map((s, idx) => `
+        <tr>
+          <td><strong style="color: var(--neon-purple);">#${idx + 1}</strong></td>
+          <td>${s.studentName}</td>
+          <td>${s.score} / 5</td>
+          <td>${s.timeSpent}s</td>
+          <td>${s.accuracy}%</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderMath() {
+      if (window.katex) {
+        document.querySelectorAll('.point-card, .question-box, .option-btn, .pyq-card, .review-item, .topper-box, #trendAnalysisContent').forEach(el => {
+          if (!el.dataset.rendered) {
+            el.innerHTML = el.innerHTML.replace(/\\\((.*?)\\\)/g, (match, formula) => {
+              return katex.renderToString(formula, { throwOnError: false });
+            }).replace(/\$\$(.*?)\$\$/g, (match, formula) => {
+              return katex.renderToString(formula, { displayMode: true, throwOnError: false });
+            }).replace(/\$(.*?)\$/g, (match, formula) => {
+              return katex.renderToString(formula, { throwOnError: false });
+            });
+            el.dataset.rendered = "true";
+          }
+        });
+      }
+    }
+
+    window.onload = initApp;
+  </script>
+</body>
+</html>
