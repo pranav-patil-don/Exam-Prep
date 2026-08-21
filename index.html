@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Class 10 Science - CyberQuest Academy</title>
+  <title>ScienceBoard Pro — Class 10 Science Exam Prep</title>
   
   <!-- Google Fonts & KaTeX -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -98,6 +98,8 @@
       font-family: 'Space Grotesk', sans-serif;
       font-size: 2rem;
       background: linear-gradient(135deg, #a855f7, #06b6d4);
+      background-clip: text;
+      background-clip: text;
       background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       margin-bottom: 0.5rem;
     }
@@ -354,7 +356,206 @@
       header { padding: 1rem; }
       .points-grid { grid-template-columns: 1fr; }
     }
-  </style>
+  
+
+/* BOARD CONTROL CENTER — distinct top sections */
+.top-sections{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:1.25rem}
+.top-sections .dash-stat{min-height:118px;position:relative;overflow:hidden}
+.top-sections .dash-stat::after{content:"";position:absolute;inset:auto -35px -45px auto;width:110px;height:110px;border-radius:50%;background:rgba(56,189,248,.06);filter:blur(2px)}
+.top-sections .dash-stat strong{font-size:1.45rem}
+.top-sections .dash-stat small{letter-spacing:.12em}
+@media(max-width:1000px){.top-sections{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.top-sections{grid-template-columns:1fr}.top-sections .dash-stat{min-height:100px}}
+/* ================= ENHANCED STUDY EXPERIENCE ================= */
+:root{
+  --success:#22c55e; --danger:#fb7185; --blue:#38bdf8; --gold:#fbbf24;
+  --surface:rgba(15,23,42,.78); --surface2:rgba(2,6,23,.72);
+}
+body{scroll-behavior:smooth}
+button,input{font:inherit}
+.app-container{max-width:1320px}
+.study-toolbar{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{padding:1rem;border-radius:18px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08)}
+.kpi b{display:block;font-size:1.5rem;margin-top:.2rem}
+.kpi span{font-size:.78rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em}
+.learning-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem}
+.learning-tab{padding:.65rem 1rem;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--panel-border);color:#cbd5e1;cursor:pointer}
+.learning-tab.active{background:linear-gradient(135deg,rgba(168,85,247,.3),rgba(6,182,212,.18));color:#fff;border-color:var(--neon-cyan)}
+.detailed-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.detail-card{border:1px solid rgba(255,255,255,.08);border-radius:18px;background:rgba(2,6,23,.5);overflow:hidden}
+.detail-card summary{cursor:pointer;list-style:none;padding:1.15rem 1.25rem;font-weight:700;display:flex;gap:.7rem;align-items:center}
+.detail-card summary::-webkit-details-marker{display:none}
+.detail-card summary:after{content:"+";margin-left:auto;color:var(--neon-cyan);font-size:1.3rem}
+.detail-card[open] summary:after{content:"−"}
+.detail-body{padding:0 1.25rem 1.25rem;color:#cbd5e1;line-height:1.75}
+.detail-body p{margin:.6rem 0}
+.exam-answer{margin-top:.8rem;padding:.8rem 1rem;border-left:3px solid var(--neon-green);background:rgba(34,197,94,.06);border-radius:10px}
+.physics-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.physics-card{padding:1rem;border:1px solid rgba(56,189,248,.18);border-radius:18px;background:linear-gradient(145deg,rgba(8,47,73,.28),rgba(2,6,23,.7))}
+.physics-svg{width:100%;height:210px;background:#020617;border-radius:14px;overflow:hidden}
+.physics-svg svg{width:100%;height:100%}
+.ray{stroke-dasharray:10 8;animation:dash 1.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-36}}
+.mistake-quote{margin-top:1rem;padding:1.1rem 1.25rem;border-radius:16px;background:linear-gradient(135deg,rgba(168,85,247,.13),rgba(6,182,212,.08));border:1px solid rgba(168,85,247,.25)}
+.progress-bar{height:9px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--neon-purple),var(--neon-cyan));transition:width .5s}
+.attempt-box{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin:1rem 0}
+.attempt{padding:.8rem;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07)}
+@media(max-width:900px){.kpi-grid,.detailed-grid,.physics-grid{grid-template-columns:1fr}.study-toolbar{grid-template-columns:1fr}.attempt-box{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.kpi-grid{grid-template-columns:1fr 1fr}.attempt-box{grid-template-columns:1fr}}
+
+  
+
+/* ===== BOARD PREP CONTROL CENTER — FINAL TOP LAYOUT ===== */
+.board-control-center{
+  width:min(1320px,calc(100% - 2rem));
+  margin:1.25rem auto 0;
+}
+.control-heading{
+  text-align:center;
+  padding:2.1rem 1.5rem 1.35rem;
+}
+.control-eyebrow{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:.42rem .85rem;
+  border:1px solid rgba(6,182,212,.28);
+  border-radius:999px;
+  color:#67e8f9;
+  background:rgba(6,182,212,.07);
+  font-family:'Space Grotesk',sans-serif;
+  font-size:.72rem;
+  font-weight:800;
+  letter-spacing:.16em;
+}
+.control-heading h1{
+  margin:.85rem 0 .5rem;
+  color:#fff;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(1.55rem,3vw,2.35rem);
+  line-height:1.15;
+}
+.control-heading p{
+  max-width:760px;
+  margin:0 auto;
+  color:var(--text-muted);
+  font-size:.96rem;
+  line-height:1.6;
+}
+.control-sections{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+  align-items:stretch;
+}
+.control-section{
+  min-height:132px;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:1.25rem 1.3rem;
+  border-radius:20px;
+  background:
+    linear-gradient(145deg,rgba(18,27,48,.92),rgba(8,13,28,.92));
+  border:1px solid rgba(148,163,184,.14);
+  box-shadow:0 14px 35px rgba(0,0,0,.18);
+  position:relative;
+  overflow:hidden;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.control-section:hover{
+  transform:translateY(-3px);
+  border-color:rgba(255,255,255,.22);
+  box-shadow:0 18px 42px rgba(0,0,0,.28);
+}
+.control-section::before{
+  content:"";
+  position:absolute;
+  left:0;top:0;bottom:0;
+  width:4px;
+  border-radius:20px 0 0 20px;
+}
+.time-section::before{background:var(--neon-cyan)}
+.xp-section::before{background:var(--neon-amber)}
+.level-section::before{background:var(--neon-purple)}
+.completed-section::before{background:var(--neon-green)}
+.control-icon{
+  width:54px;height:54px;
+  flex:0 0 54px;
+  display:grid;
+  place-items:center;
+  border-radius:16px;
+  font-size:1.55rem;
+  background:rgba(255,255,255,.055);
+  border:1px solid rgba(255,255,255,.08);
+}
+.time-section .control-icon{box-shadow:inset 0 0 25px rgba(6,182,212,.08)}
+.xp-section .control-icon{box-shadow:inset 0 0 25px rgba(245,158,11,.08)}
+.level-section .control-icon{box-shadow:inset 0 0 25px rgba(168,85,247,.08)}
+.completed-section .control-icon{box-shadow:inset 0 0 25px rgba(16,185,129,.08)}
+.control-copy{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+}
+.control-label{
+  color:#94a3b8;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:.68rem;
+  font-weight:800;
+  letter-spacing:.15em;
+}
+.control-copy strong{
+  color:#fff;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:1.42rem;
+  line-height:1.2;
+  white-space:nowrap;
+}
+.control-copy small{
+  color:var(--text-muted);
+  font-size:.77rem;
+  line-height:1.35;
+}
+@media(max-width:1050px){
+  .control-sections{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+  .board-control-center{width:min(100% - 1rem,1320px)}
+  .control-heading{padding:1.4rem .5rem 1rem}
+  .control-heading h1{font-size:1.45rem}
+  .control-sections{grid-template-columns:1fr;gap:10px}
+  .control-section{min-height:105px;padding:1rem}
+}
+
+
+.quiz-controls{display:flex;gap:12px;flex-wrap:wrap;margin:1rem 0 1.2rem;padding:14px;background:rgba(7,9,19,.55);border:1px solid var(--panel-border);border-radius:16px}.quiz-controls label{display:flex;flex-direction:column;gap:6px;min-width:150px;color:var(--text-muted);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px}.quiz-controls select{background:#0b1020;color:#fff;border:1px solid rgba(124,58,237,.45);border-radius:10px;padding:10px 12px;font:inherit;outline:none}.quiz-controls select:focus{border-color:var(--neon-cyan);box-shadow:0 0 0 2px rgba(34,211,238,.12)}
+</style>
+
+<style>
+/* Deep notes presentation */
+.study-actions-only{padding:1.05rem 1.2rem;grid-template-columns:1fr auto auto!important}
+.deep-note-intro{margin-bottom:1.2rem;padding:1.25rem 1.35rem;border:1px solid rgba(56,189,248,.18);border-radius:20px;background:linear-gradient(135deg,rgba(56,189,248,.06),rgba(168,85,247,.05))}
+.deep-note-intro h3{margin:.35rem 0 .45rem;font-size:1.25rem}
+.deep-note-intro p{margin:0;color:var(--text-muted);line-height:1.7}
+.deep-note-badge,.note-label{font-size:.7rem;font-weight:900;letter-spacing:.12em;color:var(--neon-cyan)}
+.deep-note-badge{display:inline-flex;padding:.35rem .55rem;border-radius:999px;background:rgba(56,189,248,.09);border:1px solid rgba(56,189,248,.2)}
+.deep-card{min-height:0}
+.deep-card summary{display:flex!important;align-items:center;gap:.7rem;padding:1.05rem 1.15rem!important}
+.deep-card summary .note-number{font-family:monospace;color:var(--neon-cyan);font-weight:900}
+.deep-card summary .expand-label{margin-left:auto;font-size:.62rem;color:var(--text-muted);letter-spacing:.08em;white-space:nowrap}
+.deep-card[open] summary .expand-label{color:var(--neon-cyan)}
+.deep-card .detail-body{padding:0 1.15rem 1.25rem!important}
+.note-section{padding:.9rem 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.note-section p,.exam-answer p,.mistake-box p{margin:.38rem 0 0;line-height:1.75;color:#d8e1ee}
+.concept-section p{color:#fff;font-weight:600}
+.exam-answer{margin-top:.9rem;padding:1rem;border-radius:14px;border:1px solid rgba(34,197,94,.16);background:rgba(34,197,94,.055)}
+.mistake-box{margin-top:.75rem;padding:1rem;border-radius:14px;border:1px solid rgba(251,113,133,.16);background:rgba(251,113,133,.045)}
+@media(max-width:700px){.study-actions-only{grid-template-columns:1fr!important}.study-actions-only button{width:100%}.deep-card summary .expand-label{display:none}}
+</style>
 </head>
 <body>
 
@@ -375,7 +576,7 @@
 
   <header>
     <div class="brand-title">
-      <span>✨ CyberQuest Class 10 Science</span>
+      <span>✨ ScienceBoard Pro • Class 10</span>
     </div>
     <div style="display: flex; align-items: center; gap: 1rem;">
       <div class="stat-pill" id="streakDisplay">
@@ -385,12 +586,60 @@
     </div>
   </header>
 
+  <section class="board-control-center" aria-label="Board preparation control center">
+    <div class="control-heading">
+      <div>
+        <span class="control-eyebrow">BOARD PREP CONTROL CENTER</span>
+        <h1>Study smart. Practise deeply. Improve every attempt.</h1>
+        <p>Your progress is saved on this device. Keep learning until every weak concept becomes a strength.</p>
+      </div>
+    </div>
+
+    <div class="control-sections">
+      <article class="control-section time-section">
+        <div class="control-icon">⏳</div>
+        <div class="control-copy">
+          <span class="control-label">TIME LEFT</span>
+          <strong id="boardCountdown">Calculating…</strong>
+          <small>until estimated boards</small>
+        </div>
+      </article>
+
+      <article class="control-section xp-section">
+        <div class="control-icon">⚡</div>
+        <div class="control-copy">
+          <span class="control-label">XP EARNED</span>
+          <strong id="xpTop">0 XP</strong>
+          <small>learn + practise + improve</small>
+        </div>
+      </article>
+
+      <article class="control-section level-section">
+        <div class="control-icon">🏆</div>
+        <div class="control-copy">
+          <span class="control-label">LEVEL</span>
+          <strong id="levelTop">Level 1</strong>
+          <small id="levelProgressText">0 / 100 XP</small>
+        </div>
+      </article>
+
+      <article class="control-section completed-section">
+        <div class="control-icon">✅</div>
+        <div class="control-copy">
+          <span class="control-label">COMPLETED</span>
+          <strong id="completedTop">0 / 13</strong>
+          <small>chapters mastered at 80%+</small>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <div class="app-container">
 
     <div class="glass-card map-toggle-bar">
       <div>
         <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.1rem; color: #fff;">🗺️ Chapter Navigator (Scrollable)</span>
-        <p style="font-size: 0.85rem; color: var(--text-muted);">Scroll through all 13 NCERT Chapters below</p>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">13 focused chapters • Chapter 14 is intentionally excluded</p>
       </div>
       <button class="btn btn-glass" onclick="toggleMap()">
         ⚡ Toggle Chapter Map
@@ -401,13 +650,29 @@
     <div class="glass-card saga-map-wrapper" id="sagaMapWrapper">
       <div class="saga-map-header">
         <h2>🌌 Select Chapter Mission</h2>
-        <p>Scroll down to select any chapter in the Class 10 Science syllabus</p>
+        <p>Choose a chapter, learn deeply, practise, and retake intelligently</p>
       </div>
       
       <div class="saga-path-container">
         <div class="saga-path-grid" id="sagaPath"></div>
       </div>
     </div>
+
+
+      <div class="glass-card study-toolbar">
+        <div class="search-wrap">
+          <span class="search-icon">🔎</span>
+          <input id="conceptSearch" class="custom-input" placeholder="Search concepts, formulas, reactions, diagrams..." oninput="searchCurrentChapter(this.value)">
+        </div>
+        <button class="btn btn-glass" onclick="scrollToId('detailedTab')">📖 Study Notes</button>
+        <button class="btn btn-cyber" onclick="scrollToId('quizGameArea')">⚡ Practice Now</button>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi"><span>Chapter mastery</span><b id="masteryKpi">0%</b><div class="progress-bar"><div id="masteryBar" class="progress-fill"></div></div></div>
+        <div class="kpi"><span>Best score</span><b id="bestScoreKpi">—</b></div>
+        <div class="kpi"><span>Attempts</span><b id="attemptKpi">0</b></div>
+        <div class="kpi"><span>Weak concepts</span><b id="weakKpi">0</b></div>
+      </div>
 
     <main style="display: flex; flex-direction: column; gap: 1.5rem;">
       
@@ -417,9 +682,23 @@
       </div>
 
       <div class="glass-card trend-card">
-        <div class="trend-badge">🔥 Board Trend Prediction</div>
+        <div class="trend-badge">🎯 Exam Focus</div>
         <div class="section-title" style="color: var(--neon-cyan);">📊 Board Exam Trend Analysis</div>
         <div id="trendAnalysisContent"></div>
+      </div>
+
+
+      <div class="glass-card">
+        <div class="section-title">🧠 Learn the Chapter Properly</div>
+        <p style="color:var(--text-muted);line-height:1.6;margin-bottom:1rem">
+          Don't just memorize one-line notes. Open each concept below to learn <strong>what it means, how it works, why it matters, and how to write it in a board answer</strong>.
+        </p>
+        <div class="learning-tabs">
+          <button class="learning-tab active" onclick="showLearningTab('detailed',this)">📚 Detailed Notes</button>
+                    <button class="learning-tab" onclick="showLearningTab('physics',this)">⚡ Physics Illustrations</button>
+        </div>
+        <div id="detailedTab"></div>
+        <div id="physicsTab" class="hidden"></div>
       </div>
 
       <div class="glass-card">
@@ -428,7 +707,7 @@
       </div>
 
       <div class="glass-card">
-        <div class="section-title">📌 15 High-Yield Exam Concepts</div>
+        <div class="section-title">📌 Core Concepts — Learn Every Point</div>
         <div class="points-grid" id="pointsList"></div>
       </div>
 
@@ -443,13 +722,17 @@
             <div class="section-title" style="margin-bottom: 0.2rem;">⚡ Chapter Mastery Challenge</div>
             <p style="font-size: 0.88rem; color: var(--text-muted);">Timed board practice test with instant AI analysis.</p>
           </div>
-          <button class="btn btn-cyber" id="startQuizBtn" onclick="startQuizGame()">Start Assessment</button>
+          <div class="quiz-controls" id="quizControls">
+  <label><span>Difficulty</span><select id="quizDifficulty"><option value="all">Mixed</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></label>
+  <label><span>Questions</span><select id="quizCount"><option value="5">5</option><option value="10" selected>10</option><option value="15">15</option><option value="20">20</option><option value="all">All available</option></select></label>
+</div>
+<button class="btn btn-cyber" id="startQuizBtn" onclick="startQuizGame()">Start Assessment</button>
         </div>
 
         <div id="quizGameArea" class="hidden">
           <div class="quiz-stats-bar">
             <div>Timer: <span id="quizTimer" style="color: var(--neon-cyan);">0.0s</span></div>
-            <div>Question: <span id="quizProgress" style="color: var(--neon-purple);">1 / 5</span></div>
+            <div>Question: <span id="quizProgress" style="color: var(--neon-purple);">1 / 10</span></div>
           </div>
           <div id="questionDisplay" class="question-box"></div>
           <div id="optionsDisplay" class="options-grid"></div>
@@ -467,6 +750,10 @@
             <h3 style="color: var(--neon-cyan); font-family: 'Space Grotesk', sans-serif; margin-bottom: 0.5rem;">💡 AI Diagnostic & Suggestions</h3>
             <div id="analysisContent"></div>
           </div>
+
+
+          <div id="motivationBox" class="mistake-quote"></div>
+          <div id="attemptHistory" class="attempt-box"></div>
 
           <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; margin-bottom: 1rem;">🔍 Answer Breakdown</h3>
           <div id="reviewContainer"></div>
@@ -767,7 +1054,7 @@
         id: 4,
         title: "Chapter 4: Carbon and its Compounds",
         trendAnalysis: {
-          prediction: "High Probability (100% Guaranteed): 5-Mark Question on Esterification/Saponification, Electron Dot Structures, or Homologous Series.",
+          prediction: "High Probability (Very High Priority): 5-Mark Question on Esterification/Saponification, Electron Dot Structures, or Homologous Series.",
           hotTopics: [
             "Esterification ($CH_3COOH + C_2H_5OH \\xrightarrow{H_2SO_4} CH_3COOC_2H_5$) & Saponification.",
             "Cleansing action of Soaps (Hydrophilic head + Hydrophobic tail micelle formation).",
@@ -959,7 +1246,7 @@
         id: 8,
         title: "Chapter 8: Heredity",
         trendAnalysis: {
-          prediction: "High Probability (100% Guaranteed): Monohybrid/Dihybrid Mendelian Cross genetic diagram or Sex Determination in humans schematic.",
+          prediction: "High Probability (Very High Priority): Monohybrid/Dihybrid Mendelian Cross genetic diagram or Sex Determination in humans schematic.",
           hotTopics: [
             "Mendel’s Monohybrid Cross ($3:1$ phenotypic ratio, $1:2:1$ genotypic ratio).",
             "Dihybrid Cross $9:3:3:1$ phenotypic ratio in F2 generation.",
@@ -1007,7 +1294,7 @@
         id: 9,
         title: "Chapter 9: Light - Reflection and Refraction",
         trendAnalysis: {
-          prediction: "High Probability (100% Guaranteed): 5-Mark Numerical on Mirror/Lens formula with ray diagram and sign convention.",
+          prediction: "High Probability (Very High Priority): 5-Mark Numerical on Mirror/Lens formula with ray diagram and sign convention.",
           hotTopics: [
             "Concave Mirror ray diagrams (specifically object between Pole and Focus forming virtual enlarged image).",
             "Convex Lens numerical calculating image position $v$, focal length $f$, and magnification $m$.",
@@ -1103,7 +1390,7 @@
         id: 11,
         title: "Chapter 11: Electricity",
         trendAnalysis: {
-          prediction: "High Probability (100% Guaranteed): 5-Mark Numerical combining Equivalent Resistance, Ohm's Law, and Joule heating/Power cost.",
+          prediction: "High Probability (Very High Priority): 5-Mark Numerical combining Equivalent Resistance, Ohm's Law, and Joule heating/Power cost.",
           hotTopics: [
             "Series ($R_s = R_1 + R_2 + R_3$) and Parallel ($\\frac{1}{R_p} = \\frac{1}{R_1} + \\frac{1}{R_2} + \\frac{1}{R_3}$) combination circuits.",
             "Factors affecting resistance ($R = \\rho \\frac{l}{A}$) and resistivity numericals.",
@@ -1350,7 +1637,7 @@
           🎯 Expected Chapter Weightage: <span style="color: var(--neon-amber);">${trend.examWeightage}</span>
         </div>
         <p style="color: #cbd5e1; font-size: 0.95rem; margin-bottom: 0.8rem; line-height: 1.5;">
-          <strong>AI Analysis:</strong> ${trend.prediction}
+          <strong>Exam focus:</strong> ${trend.prediction}
         </p>
         <div style="font-weight: 600; color: var(--neon-purple); font-size: 0.9rem; margin-bottom: 0.4rem;">🔥 High Probability Topics:</div>
         <ul style="padding-left: 1.2rem; color: var(--text-muted); font-size: 0.9rem;">
@@ -1400,7 +1687,8 @@
     }
 
     function prepareShuffledQuiz(chapter) {
-      return shuffleArray(chapter.questions).map(q => {
+      const sourceQuestions = chapter.questions.map((q,i) => ({...q, difficulty: q.difficulty || (i < Math.ceil(chapter.questions.length*0.4) ? "easy" : i < Math.ceil(chapter.questions.length*0.75) ? "medium" : "hard")}));
+      return shuffleArray(sourceQuestions).map(q => {
         const optionsWithMeta = q.options.map((opt, originalIdx) => ({
           text: opt,
           isCorrect: originalIdx === q.correctIndex
@@ -1412,7 +1700,8 @@
           options: shuffledOpts.map(o => o.text),
           correctIndex: shuffledOpts.findIndex(o => o.isCorrect),
           topic: q.topic || "General Concept",
-          explanation: q.explanation || "Review chapter notes for details."
+          explanation: q.explanation || "Review chapter notes for details.",
+          difficulty: q.difficulty
         };
       });
     }
@@ -1598,7 +1887,7 @@
         <tr>
           <td><strong style="color: var(--neon-purple);">#${idx + 1}</strong></td>
           <td>${s.studentName}</td>
-          <td>${s.score} / 5</td>
+          <td>${s.score} / ${s.total || 5}</td>
           <td>${s.timeSpent}s</td>
           <td>${s.accuracy}%</td>
         </tr>
@@ -1622,7 +1911,368 @@
       }
     }
 
-    window.onload = initApp;
+
+/* ================= ENHANCED LEARNING ENGINE ================= */
+const motivationalQuotes = [
+  "A wrong answer is not a verdict. It is a map showing you exactly where to improve.",
+  "You do not need to know everything today. Learn one concept better than yesterday.",
+  "Marks can change with practice. Keep going — your next attempt can be stronger.",
+  "If you made mistakes here, that's useful. You found the gaps before the board exam did.",
+  "Slow progress is still progress. Read the explanation, try again, and keep building confidence.",
+  "Your score today is feedback, not your identity. You can definitely do better."
+];
+
+const physicsLibrary = {
+  9:["Ray diagrams","Concave mirror / convex lens","Use animated rays to see how the image position changes when the object moves."],
+  10:["Human eye","Accommodation and correction","See how the eye lens changes focal length and how corrective lenses alter incoming rays."],
+  11:["Electric circuits","Series and parallel","Animated current paths make it easier to compare current, voltage and equivalent resistance."],
+  12:["Magnetic field","Current-carrying conductor","Animated field lines show the direction around a conductor and how an electromagnet works."]
+};
+
+function scrollToId(id){ document.getElementById(id)?.scrollIntoView({behavior:"smooth",block:"start"}); }
+
+function showLearningTab(tab,btn){
+  ["detailed","physics"].forEach(x=>document.getElementById(x+"Tab").classList.toggle("hidden",x!==tab));
+  document.querySelectorAll(".learning-tab").forEach(b=>b.classList.remove("active"));
+  btn?.classList.add("active");
+}
+
+function conceptTitle(point){
+  const clean = point.replace(/<[^>]+>/g,"").replace(/\$+/g,"");
+  const i=clean.indexOf(":");
+  return i>0 ? clean.slice(0,i) : clean.split(".")[0].slice(0,70);
+}
+
+/* ================= TRUE DETAILED BOARD NOTES =================
+   Each point now gets a fuller explanation, application/connection,
+   common mistake, and a board-answer method. The original point is
+   preserved; the extra material explains rather than replacing it.
+*/
+const deepDetailRules = {
+  1: [
+    {k:/balanced|conservation/i, d:"A chemical equation is balanced by changing coefficients, never subscripts. The same number of atoms of every element must appear on both sides because matter is neither created nor destroyed in a chemical reaction.", a:"First identify each element, count atoms on both sides, add the smallest whole-number coefficients, and finally check the equation again. Physical states and conditions should be written when relevant.", m:"Changing a formula such as H₂O into H₃O to balance an equation changes the substance itself."},
+    {k:/combination/i, d:"In a combination reaction, several reactants join to make one product. The product usually has properties different from the substances that combine, so the reaction represents chemical change rather than simple mixing.", a:"Look for the pattern A + B → AB. Give one correct equation and state why it is a combination reaction.", m:"Do not call every reaction with two reactants a combination reaction; there must be a single product."},
+    {k:/decomposition|thermal|electrolytic|photolytic/i, d:"Decomposition is the reverse pattern of combination: one compound breaks into two or more simpler substances. The source of energy matters—heat gives thermal decomposition, electricity gives electrolytic decomposition, and light gives photolytic decomposition.", a:"State the type, write the balanced equation, and mention the required condition such as Δ, electricity or sunlight.", m:"Remember that the energy source is part of the identification of the reaction type."},
+    {k:/displacement/i, d:"A more reactive element replaces a less reactive element from its compound. Whether displacement occurs depends on the reactivity series, so the equation should be checked against the relative reactivity of the elements.", a:"Write the reactants, identify the displaced element, balance the products, and mention the reactivity-series reason.", m:"Copper cannot displace zinc from zinc sulfate because copper is less reactive than zinc."},
+    {k:/double displacement|precipitate/i, d:"In double displacement, ions exchange partners between two compounds. If one of the new compounds is insoluble, it separates as a precipitate, making the reaction especially easy to identify.", a:"Show the exchange of ions and mark an insoluble product with ↓ when appropriate.", m:"A double-displacement reaction does not always require a precipitate; acid-base neutralisation is another important example."},
+    {k:/exothermic|endothermic/i, d:"The classification depends on the direction of heat transfer. Exothermic reactions release energy to the surroundings, whereas endothermic reactions require energy to be absorbed.", a:"State whether energy is released or absorbed, then give a familiar example and equation if asked.", m:"Do not decide from whether the reaction feels hot in an uncontrolled situation; use the energy change described by the reaction."},
+    {k:/oxidation|reduction|redox|reducing agent|oxidizing agent/i, d:"Oxidation and reduction occur together in a redox reaction. A substance that is oxidised acts as the reducing agent, while a substance that is reduced acts as the oxidising agent.", a:"Track oxygen/hydrogen or electron transfer, identify which substance is oxidised and reduced, and then name the corresponding agents.", m:"The oxidising agent itself gets reduced; the reducing agent itself gets oxidised."},
+    {k:/corrosion|rancidity/i, d:"Corrosion is the gradual oxidation of metals by environmental substances such as oxygen and moisture. Rancidity is oxidation of fats and oils, which can change their smell and taste.", a:"Give the cause, one prevention method and one everyday example. For corrosion, connect prevention to blocking air/moisture or using a protective coating.", m:"Rancidity is about food containing fats/oils; rusting is a specific example of metal corrosion."}
+  ],
+  2: [
+    {k:/acid/i, d:"Acids show their acidic character in aqueous solution because they produce hydrogen ions, which exist as hydronium ions in water. Their properties include reactions with indicators, bases, some metals and carbonates.", a:"Define an acid using ions, then support the definition with an indicator change or a characteristic reaction.", m:"A substance does not behave as an acid simply because it is sour; the ion formation in water is the scientific explanation."},
+    {k:/base/i, d:"Bases produce hydroxide ions in aqueous solution and show characteristic reactions with acids and indicators. Soluble bases are called alkalis, so the two terms should not be treated as exact synonyms.", a:"State the ion produced, indicator change and, if useful, the distinction between base and alkali.", m:"Not every base is soluble in water."},
+    {k:/indicator/i, d:"Indicators are substances whose colour changes over different acidic or basic conditions. Natural, synthetic and olfactory indicators provide different ways of identifying the nature of a solution.", a:"Make a small comparison table with indicator, acid colour/result and base colour/result.", m:"Memorise the exact colour change for the indicators in the syllabus rather than only writing 'changes colour'."},
+    {k:/metal.*hydrogen|carbonate|bicarbonate/i, d:"Acids react with reactive metals to release hydrogen gas and with carbonates or bicarbonates to release carbon dioxide. These gas-evolution reactions are useful for identifying the type of reactant present.", a:"Write the general reaction, then include the observation and the gas test where appropriate.", m:"Hydrogen gives a pop sound, while carbon dioxide turns lime water milky."},
+    {k:/neutralization/i, d:"Neutralisation is the reaction in which an acid and a base react to form salt and water. At the ionic level, hydrogen/hydronium ions combine with hydroxide ions to form water.", a:"Write Acid + Base → Salt + Water and explain the ion-level change if the question asks for the reason.", m:"The salt formed depends on the particular acid and base used."},
+    {k:/oxide/i, d:"Metal oxides generally show basic behaviour, while many non-metal oxides show acidic behaviour. This can be understood from the way these oxides react with acids or bases.", a:"Give one metal oxide and one non-metal oxide as examples and write a suitable reaction if required.", m:"Use 'generally' rather than treating the trend as an exception-free rule."},
+    {k:/pH|tooth|soil|acid rain/i, d:"The pH scale provides a numerical way to compare acidic and basic solutions. A change in pH can have practical effects in the mouth, soil and natural water systems.", a:"State the relevant pH range and then connect it directly to the application in the question.", m:"A smaller pH means greater acidity; do not reverse the scale."},
+    {k:/chlor-alkali|brine|bleaching|plaster|washing soda|baking soda|salt/i, d:"Important salts are not just formulas to memorise: their preparation, properties and uses are linked to their chemical composition. The chlor-alkali process, for example, uses electrolysis of brine to obtain useful industrial products.", a:"Learn formula + preparation + one or two uses together. For process questions, name the raw material, products and electrode reactions when required.", m:"Water of crystallisation must not be omitted from compounds such as washing soda and gypsum."}
+  ],
+  3: [
+    {k:/reactivity series/i, d:"The reactivity series arranges metals according to their tendency to lose electrons and form positive ions. It helps predict displacement reactions, reactions with water/acids and suitable extraction methods.", a:"Use the series as evidence rather than simply stating that a metal is 'more reactive'.", m:"A less reactive metal cannot displace a more reactive metal from its salt solution."},
+    {k:/ionic|electron/i, d:"Metals tend to lose valence electrons while non-metals tend to gain or share electrons. Ionic compounds form when electron transfer produces oppositely charged ions held together by electrostatic attraction.", a:"Show the electron transfer, charges of the ions and resulting formula.", m:"The final ionic formula must have overall electrical neutrality."},
+    {k:/properties|melting|boiling|conduct/i, d:"The physical properties of metals and non-metals are related to their bonding and structure. Metallic bonding allows metals to conduct heat and electricity and generally makes them malleable and ductile.", a:"When comparing, present paired properties rather than an unstructured paragraph.", m:"Know the important exceptions included in the textbook."},
+    {k:/ore|extraction|roasting|calcination|reduction/i, d:"Metal extraction depends on the position of the metal in the reactivity series. Ores may require concentration followed by conversion to an oxide and reduction, while highly reactive metals require electrolytic methods.", a:"Write the extraction steps in order and include the key equation at the appropriate stage.", m:"Do not use the same extraction method for every metal."},
+    {k:/corrosion|prevention/i, d:"Corrosion is an unwanted surface reaction between a metal and its environment. Prevention works by isolating the metal from oxygen/moisture or by changing the surface or composition of the material.", a:"Explain the cause first and then describe the prevention method with its principle.", m:"Painting prevents contact with air and moisture only while the protective layer remains intact."},
+    {k:/amphoteric/i, d:"Amphoteric oxides can react with both acids and bases. This behaviour demonstrates that a substance's chemical character cannot always be described by a simple acid/basic label.", a:"Give the oxide and show one reaction with an acid and one with a base when asked.", m:"Remember that amphoteric is a property of the oxide, not a statement that every metal is amphoteric."}
+  ],
+  4: [
+    {k:/covalent|electron/i, d:"Carbon commonly forms covalent compounds by sharing electrons. Its tetravalency and ability to form strong carbon-carbon bonds allow a very large number of structures, including chains, branches and rings.", a:"Explain electron sharing, valency and the resulting structure whenever a question asks why carbon forms so many compounds.", m:"Covalent compounds generally do not conduct electricity because they do not contain freely moving ions."},
+    {k:/tetravalent|catenation/i, d:"Tetravalency means carbon can form four covalent bonds, while catenation is its ability to bond with other carbon atoms. Together these properties produce long chains, branched chains and rings.", a:"Use both terms and connect them to the diversity of carbon compounds.", m:"Do not use catenation to mean only straight chains."},
+    {k:/homologous/i, d:"A homologous series is a family of organic compounds with the same functional group and general formula, where successive members differ by a –CH₂– unit. They show gradual changes in physical properties while retaining similar chemical behaviour.", a:"State the common functional group/general formula and demonstrate the CH₂ difference with consecutive members.", m:"The difference between successive members is one CH₂ group, not simply one carbon atom."},
+    {k:/functional group|alcohol|aldehyde|ketone|carboxyl|halogen/i, d:"A functional group is the reactive part of an organic molecule that largely determines its characteristic chemical reactions. Compounds with the same functional group often show similar chemical behaviour.", a:"Write the functional group symbol/name and one representative compound or reaction.", m:"Do not confuse the carbon chain length with the functional group."},
+    {k:/ethanol|ethanoic acid|ester|soap|detergent/i, d:"These compounds connect organic chemistry to everyday materials. Ethanol can undergo oxidation and ethanoic acid shows acidic reactions; esterification forms sweet-smelling esters, while soaps and detergents work through interaction with grease and water.", a:"Learn the reaction, conditions and one application together rather than memorising isolated names.", m:"For esterification, mention the acid catalyst/heat condition when the question requires it."},
+    {k:/combustion|addition|substitution/i, d:"Organic reactions can be classified by what changes in the carbon skeleton. Saturated compounds commonly undergo substitution, while unsaturated compounds readily undergo addition; combustion releases energy and forms carbon oxides and water.", a:"Identify the type from the reactant structure and state the required condition.", m:"Do not call every reaction of an organic compound an addition reaction."}
+  ],
+  5: [
+    {k:/nutrition|photosynthesis/i, d:"Photosynthesis converts light energy into chemical energy stored in glucose. Chlorophyll absorbs light, carbon dioxide provides carbon, and water supplies hydrogen and oxygen; the process occurs mainly in green plant tissues.", a:"Write the word or balanced chemical equation and mention chlorophyll and light as essential conditions.", m:"Photosynthesis and respiration are related but are not reverse versions of the same cellular process in every detail."},
+    {k:/digestion|digestive/i, d:"Digestion breaks complex food into smaller soluble molecules that can be absorbed and used by cells. Different organs provide different conditions and enzymes, so the process is a sequence rather than one reaction.", a:"Describe the path of food and the main digestive action in each relevant organ.", m:"Distinguish digestion from absorption and assimilation."},
+    {k:/respiration|aerobic|anaerobic/i, d:"Respiration releases usable energy from food. Aerobic respiration uses oxygen and releases more energy, whereas anaerobic pathways occur without oxygen and produce different end products depending on the organism.", a:"Compare the two pathways using oxygen requirement, products and energy release.", m:"Breathing is the physical exchange of gases; respiration is the cellular energy-releasing process."},
+    {k:/transport|blood|heart|circulation/i, d:"Transport systems distribute oxygen, nutrients, hormones and wastes. In humans, the heart maintains blood flow through separate pulmonary and systemic circuits, helping oxygenated and deoxygenated blood reach the correct locations.", a:"Draw and label the heart/circulation pathway when a diagram is asked, and state the function of the major vessels.", m:"Do not mix up arteries and veins based only on oxygen content; their definitions depend on direction of blood flow."},
+    {k:/xylem|phloem|transpiration/i, d:"Plants transport water and minerals mainly through xylem and transport prepared food through phloem. Transpiration creates a pull that contributes to upward water movement through the plant.", a:"State tissue + material transported + direction/force involved.", m:"Phloem transport can occur in different directions depending on source and sink."},
+    {k:/excretion|kidney|nephron|urine/i, d:"Excretion removes metabolic wastes from the body. The nephron filters blood, selectively reabsorbs useful substances and forms urine containing substances that the body needs to eliminate.", a:"For nephron questions, describe filtration, reabsorption and the final collection of urine in the correct sequence.", m:"Excretion is different from egestion, which removes undigested food."}
+  ],
+  6: [
+    {k:/nervous|neuron|reflex/i, d:"The nervous system coordinates rapid responses using electrical impulses carried by neurons. A reflex arc provides a fast, protective response by routing information through a defined pathway.", a:"Label receptor → sensory neuron → relay neuron → motor neuron → effector when a reflex-arc diagram is required.", m:"A reflex action is rapid, but the brain can still receive information about the stimulus."},
+    {k:/brain|forebrain|midbrain|hindbrain/i, d:"Different brain regions specialise in different functions, from conscious thinking and sensory interpretation to coordination and involuntary activities. The division of labour allows the nervous system to control many processes simultaneously.", a:"Name the region and immediately pair it with its major function.", m:"Avoid giving a vague statement such as 'the brain controls the body' when a specific region is asked."},
+    {k:/hormone|plant hormone|auxin|gibberellin|cytokinin|abscisic|tropic/i, d:"Hormones are chemical messengers that coordinate activities, often more slowly than nerve impulses but with longer-lasting effects. Plant hormones regulate growth, development and responses to environmental stimuli.", a:"For each hormone, learn source/production site, major effect and one example of its use or response.", m:"Auxin, gibberellin, cytokinin and ABA have different roles; learn the distinctions instead of memorising one generic 'growth' function."},
+    {k:/phototropism|geotropism|tropism/i, d:"Tropisms are directional growth responses to external stimuli. The direction of growth depends on the stimulus and how growth-regulating chemicals are distributed in the plant.", a:"State the stimulus, direction of growth and one example.", m:"A tropism is a growth response, not simply any movement of a plant."}
+  ],
+  7: [
+    {k:/asexual|binary fission|budding|fragmentation|spore/i, d:"Asexual reproduction generally involves one parent and does not require fusion of gametes. It is efficient for rapid multiplication and usually produces offspring genetically similar to the parent, apart from variation from mutation.", a:"Name the mode, describe the sequence and give the organism/example associated with it.", m:"Do not interchange binary fission, budding, fragmentation and spore formation; their mechanisms differ."},
+    {k:/sexual|gamete|fertilisation/i, d:"Sexual reproduction involves formation of male and female gametes and their fusion to form a zygote. The combination of genetic material from two parents contributes to variation.", a:"Explain gamete formation, fertilisation and the role of variation in the process.", m:"Fertilisation is the fusion of gametes, not the entire reproductive process."},
+    {k:/flower|pollination|stamen|carpel|ovule/i, d:"In flowering plants, reproductive structures produce pollen and ovules. Pollination transfers pollen to the stigma, after which fertilisation can lead to seed and fruit formation.", a:"Label the reproductive parts and explain the sequence from pollination to seed formation.", m:"Pollination and fertilisation are separate events."},
+    {k:/human.*reproduction|menstrual|ovulation|implantation|placenta|puberty/i, d:"The human reproductive system produces gametes and supports fertilisation and development. Hormonal changes regulate puberty, the menstrual cycle, ovulation, implantation and pregnancy.", a:"Use a chronological sequence and name the organs/hormones only when relevant to the question.", m:"Keep puberty, menstruation, ovulation and fertilisation as distinct stages."},
+    {k:/contraception|reproductive health|sti|std/i, d:"Reproductive health includes preventing unwanted pregnancy, reducing sexually transmitted infections and understanding responsible reproductive choices. Different contraceptive methods act in different ways.", a:"For method-based questions, state the method, how it works and what it prevents.", m:"Contraception and protection from infections are not identical goals; barrier methods can have an important protective role."}
+  ],
+  8: [
+    {k:/gene|dna|chromosome/i, d:"Genes are functional units of heredity located on DNA, while chromosomes are structures that package DNA. The sequence of DNA carries information that contributes to traits through the production and regulation of proteins.", a:"Define the term precisely and show the relationship: chromosome → DNA → gene.", m:"A gene is not the same thing as an entire chromosome."},
+    {k:/dominant|recessive|allele/i, d:"Alleles are alternative forms of a gene. A dominant allele can express its trait in a heterozygous condition, whereas a recessive trait generally appears when the individual has two recessive alleles.", a:"Use symbols consistently and distinguish genotype from phenotype.", m:"Dominant does not mean 'stronger' or 'more common'."},
+    {k:/mendel|monohybrid|dihybrid/i, d:"Mendel used controlled crosses to infer patterns of inheritance. A monohybrid cross follows one pair of contrasting traits, while a dihybrid cross follows two pairs.", a:"Write the parental genotypes, gametes, offspring combinations and ratio in order.", m:"Do not jump directly to the ratio without showing the cross when working marks are expected."},
+    {k:/variation|evolution|natural selection/i, d:"Variation provides differences among individuals of a population. Some inherited variations can improve survival or reproduction in particular environments, allowing their frequency to increase over generations.", a:"Connect variation → selection pressure → differential survival/reproduction → inheritance across generations.", m:"An individual's need does not directly create a useful inherited trait."},
+    {k:/sex determination|human.*sex/i, d:"In humans, the sex chromosomes contribute to sex determination. The egg normally carries X, while sperm may carry X or Y, so the sperm determines whether the zygote receives XX or XY.", a:"Use a simple XX × XY cross if asked to show the probability.", m:"Avoid language implying that one parent is responsible in a blame-based sense; the chromosome combination is a biological outcome."}
+  ],
+  9: [
+    {k:/reflection|laws of reflection/i, d:"Reflection is the return of light into the same medium after striking a surface. The normal is drawn perpendicular to the surface, and the angle of incidence equals the angle of reflection.", a:"Draw the normal first, label i and r, then show the reflected ray with correct direction arrows.", m:"Angles are measured from the normal, not from the mirror surface."},
+    {k:/mirror|concave|convex|pole|focus|centre/i, d:"Spherical mirrors are described using pole, principal axis, focus and centre of curvature. Concave mirrors can converge parallel rays, while convex mirrors diverge them and form virtual, diminished images.", a:"Learn the standard ray rules and practise labelled ray diagrams for the main object positions.", m:"Use the correct sign convention and distinguish real images from virtual images."},
+    {k:/refraction|snell|refractive index/i, d:"Refraction occurs because light changes speed when it enters a different optical medium. The refractive index compares the speed of light in vacuum with its speed in the medium and is related to the angles of incidence and refraction.", a:"Write the relevant relation, define each symbol and use the normal to measure the angles.", m:"A ray bends toward the normal on entering a more optically dense medium in the usual school-level cases."},
+    {k:/lens|convex|concave|power/i, d:"A convex lens can converge light while a concave lens diverges it. Lens power indicates the converging or diverging strength and is measured in dioptres.", a:"Use the lens formula and magnification relation carefully, with the adopted sign convention.", m:"Power has unit dioptre (D), not metres."},
+    {k:/formula|magnification/i, d:"The mirror and lens formulae connect object distance, image distance and focal length. Magnification compares image size with object size and can also indicate image orientation.", a:"Write the formula before substituting numerical values, maintain signs, show units and interpret the final image.", m:"Never mix the sign conventions of mirrors and lenses."}
+  ],
+  10: [
+    {k:/human eye|retina|iris|pupil|lens/i, d:"The eye forms a real, inverted image on the retina using a transparent optical system. The iris controls the pupil opening, while the eye lens changes curvature to focus objects at different distances.", a:"Draw a labelled eye diagram and state the function of each major part.", m:"The pupil is an opening; the iris is the muscular structure that controls it."},
+    {k:/accommodation/i, d:"Accommodation is the ability of the eye lens to change its focal length so that near and distant objects can be focused on the retina. Ciliary muscles change the curvature of the lens.", a:"Explain what happens to lens curvature and focal length for near versus distant viewing.", m:"Accommodation is not the same as changing the size of the pupil."},
+    {k:/myopia|hypermetropia|presbyopia/i, d:"Vision defects occur when the eye cannot form a sharp image on the retina under normal viewing conditions. Corrective lenses alter the path of light so that the image is brought to the retinal plane.", a:"State the defect, where the image tends to form, the corrective lens and the basic ray-diagram idea.", m:"Myopia is corrected with a concave lens; hypermetropia with a convex lens."},
+    {k:/dispersion|spectrum|rainbow/i, d:"Dispersion separates white light into constituent colours because different wavelengths are refracted by different amounts in a transparent medium. The visible spectrum can be represented in the familiar VIBGYOR order.", a:"Explain wavelength-dependent refraction and draw the prism/spectrum arrangement when required.", m:"Dispersion is not simply reflection of light."},
+    {k:/scattering|tindal|sky|sunrise|sunset/i, d:"Scattering is the redirection of light by particles in a medium. Shorter wavelengths are scattered more strongly by very small particles, which helps explain the blue appearance of the daytime sky and the reddish appearance near sunrise and sunset.", a:"Connect particle size/wavelength to the observed colour and keep the explanation causal.", m:"Do not say that the sky is blue because blue light is produced by the atmosphere."}
+  ],
+  11: [
+    {k:/electric current|charge/i, d:"Electric current is the rate of flow of electric charge through a conductor. Conventional current direction is taken from higher potential to lower potential in the external circuit, even though electrons move in the opposite direction in metals.", a:"Use I = Q/t, define charge and time, and state the unit ampere.", m:"Do not confuse conventional current direction with electron drift direction."},
+    {k:/potential difference|voltage/i, d:"Potential difference measures the work done per unit charge in moving charge between two points. It is the electrical 'push' that can drive current through a circuit.", a:"Write V = W/Q, define the symbols and give volt as the unit.", m:"Voltage and current are different physical quantities."},
+    {k:/ohm|resistance/i, d:"Ohm's law states that for a conductor at constant temperature, potential difference is directly proportional to current. Resistance measures opposition to current and depends on material, length and cross-sectional area.", a:"Write V = IR and state the constant-temperature condition; for numerical questions show the substitution.", m:"Ohm's law is not automatically valid when the conductor's physical conditions change significantly."},
+    {k:/series|parallel/i, d:"In series circuits the same current passes through each resistor and equivalent resistance increases by addition. In parallel circuits the potential difference across branches is the same and the equivalent resistance is smaller than the smallest branch resistance.", a:"Draw the circuit clearly and state the correct current/voltage rule before calculating.", m:"Never use the series formula for a parallel network."},
+    {k:/power|energy|watt|kilowatt-hour/i, d:"Electrical power is the rate at which electrical energy is transferred. It can be calculated from combinations of voltage, current and resistance, while household electrical energy is commonly measured in kilowatt-hours.", a:"Choose the formula that matches the given quantities, keep SI units during calculation, and convert to kWh only at the end when appropriate.", m:"kWh is a unit of energy, not power."}
+  ],
+  12: [
+    {k:/magnetic field|field lines/i, d:"A magnetic field describes the region where magnetic forces can be detected. Field lines provide a visual representation: their direction shows the direction of the magnetic field and their spacing gives a qualitative idea of field strength.", a:"Draw arrows consistently and remember that magnetic field lines outside a bar magnet go from north to south.", m:"Magnetic field lines do not actually cross one another."},
+    {k:/straight conductor|right hand thumb/i, d:"A current-carrying conductor produces a magnetic field around it. The right-hand thumb rule relates the direction of current to the direction of the circular magnetic field lines.", a:"State the rule and apply it to the direction shown in the question.", m:"Keep the thumb aligned with conventional current, not electron flow."},
+    {k:/solenoid|electromagnet/i, d:"A solenoid is a coil of many turns that produces a strong, approximately uniform magnetic field inside it when current flows. Adding a suitable magnetic core can strengthen the field and produce an electromagnet.", a:"Explain how current, number of turns and the core affect magnetic strength.", m:"An electromagnet is temporary because its magnetism depends on current."},
+    {k:/force|fleming|motor/i, d:"A current-carrying conductor in a magnetic field experiences a force. Fleming's left-hand rule gives the directions of field, current and force, which is the operating principle behind an electric motor.", a:"Name the rule, label the three directions and explain how electrical energy is converted into mechanical energy.", m:"Do not swap Fleming's left-hand and right-hand rules."},
+    {k:/induction|generator|fleming.*right/i, d:"Electromagnetic induction occurs when a changing magnetic field through a conductor induces a potential difference. A generator uses this principle to convert mechanical energy into electrical energy.", a:"Describe the relative motion/change in magnetic flux and then state the direction rule or generator principle.", m:"A changing magnetic situation is essential; a static field alone does not continuously induce current."}
+  ],
+  13: [
+    {k:/ecosystem|biotic|abiotic/i, d:"An ecosystem contains living organisms and the non-living conditions with which they interact. Energy and matter move through these components, while organisms occupy different roles.", a:"Classify examples as biotic or abiotic and explain at least one interaction between them.", m:"A population is one species in an area; an ecosystem includes organisms plus their physical environment."},
+    {k:/food chain|food web|trophic/i, d:"A food chain shows a feeding pathway, while a food web links multiple feeding relationships. Trophic levels represent positions in energy transfer from producers through consumers.", a:"Draw arrows in the direction of energy/food transfer and label each trophic level.", m:"The arrow does not mean 'who eats whom' in a sentence; it represents transfer toward the consumer."},
+    {k:/10%|energy transfer/i, d:"Only a small fraction of the energy available at one trophic level becomes available to the next. Much is used for life processes and dissipated as heat, which limits the length of food chains.", a:"Apply the 10% idea step by step and keep the units consistent.", m:"The 10% rule is an approximate school-level principle, not a claim that exactly 90% is always destroyed."},
+    {k:/decomposer|decomposition/i, d:"Decomposers break down dead organic matter and return simpler substances to the environment. They are essential for nutrient recycling and prevent dead material from accumulating indefinitely.", a:"State their role in decomposition and nutrient cycling, with examples such as bacteria and fungi.", m:"Decomposers are not simply another consumer trophic level."},
+    {k:/ozone|garbage|biodegradable|non-biodegradable|pollution/i, d:"Environmental problems arise when human activities disrupt natural cycles or introduce persistent pollutants. Ozone in the upper atmosphere absorbs harmful ultraviolet radiation, while waste management depends partly on whether materials can be biologically broken down.", a:"State the environmental effect, cause and one realistic prevention/control measure.", m:"Do not confuse ozone depletion with the greenhouse effect; they are different environmental issues."}
+  ]
+};
+
+function deepDetail(point, chapterId){
+  const rules = deepDetailRules[chapterId] || [];
+  const hit = rules.find(r => r.k.test(point));
+  const base = hit || {
+    d:"This point should be understood as a connected idea, not memorised as an isolated sentence. Identify the scientific term, the principle behind it, the conditions in which it applies and at least one example or application.",
+    a:"For a board answer, begin with the exact scientific statement, add the supporting reason/example/equation, and finish by answering the wording of the question directly.",
+    m:"Avoid vague language. Use textbook scientific terms, units, labels, conditions and balanced equations whenever the question requires them."
+  };
+  return base;
+}
+
+function renderDetailedNotes(ch){
+  const host=document.getElementById("detailedTab");
+  host.innerHTML=`<div class="deep-note-intro">
+    <div class="deep-note-badge">BOARD-READY NOTES</div>
+    <h3>Understand the chapter, don't just memorise it.</h3>
+    <p>Every point below keeps the original syllabus point and adds the explanation, application, common mistake and board-answer method you need to turn knowledge into marks.</p>
+  </div>
+  <div class="detailed-grid">${ch.points.map((p,i)=>{
+    const ex=deepDetail(p,ch.id);
+    return `<details class="detail-card deep-card" data-search="${escapeHtml(p).toLowerCase()}">
+      <summary><span class="note-number">#${String(i+1).padStart(2,"0")}</span><span>${conceptTitle(p)}</span><span class="expand-label">OPEN NOTE ↓</span></summary>
+      <div class="detail-body">
+        <div class="note-section concept-section"><span class="note-label">CORE CONCEPT</span><p>${p}</p></div>
+        <div class="note-section"><span class="note-label">DETAILED UNDERSTANDING</span><p>${ex.d}</p></div>
+        <div class="note-section"><span class="note-label">EXAMPLE / CONNECTION</span><p>${pointApplication(p,ch.id)}</p></div>
+        <div class="exam-answer"><span class="note-label">✍️ BOARD ANSWER METHOD</span><p>${ex.a}</p></div>
+        <div class="mistake-box"><span class="note-label">⚠️ COMMON MISTAKE</span><p>${ex.m}</p></div>
+      </div>
+    </details>`;
+  }).join("")}</div>`;
+}
+
+function pointApplication(point, chapterId){
+  const p=point.toLowerCase();
+  if(chapterId===1) return /redox|oxidation|reduction|agent/.test(p) ? "When analysing a reaction, track which substance gains oxygen, loses oxygen, gains hydrogen, loses hydrogen or undergoes electron transfer. That single comparison often lets you identify both the oxidised substance and the reducing/oxidising agents." : "Connect the reaction to its observation: colour change, gas evolution, precipitate, temperature change or formation of a new substance. These observations are useful evidence that a chemical change has occurred.";
+  if(chapterId===2) return /ph|tooth|soil|acid rain/.test(p) ? "The pH idea becomes easier to remember when linked to a real situation: tooth enamel is affected by increased acidity, soil pH affects plant growth, and acidic rain can affect buildings and ecosystems." : "Try to connect every acid/base/salt fact to an observation, equation or everyday use. This gives you material for both direct questions and case-based questions.";
+  if(chapterId===3) return "Use the reactivity series as the connecting idea: it helps predict displacement, reactions with water/acids and the broad method used to extract a metal from its ore.";
+  if(chapterId===4) return "Link the structure to the property. Carbon's bonding and functional groups explain why compounds with similar structures can show related reactions and why small structural changes can alter physical properties.";
+  if(chapterId===5) return "Life processes are connected: digested nutrients enter the blood, oxygen is supplied by transport systems, cells release energy through respiration, and metabolic wastes are removed by excretory organs.";
+  if(chapterId===6) return "A useful comparison is speed and duration: nervous coordination is generally rapid and short-lived, while hormonal coordination is usually slower and can have longer-lasting effects.";
+  if(chapterId===7) return "Always think in sequence: formation of reproductive cells, transfer/fusion where applicable, development and continuation of the species. This makes long-answer questions easier to organise.";
+  if(chapterId===8) return "Connect DNA to traits through inheritance. A genetic cross is not just a ratio exercise—the ratio represents possible combinations of alleles in offspring.";
+  if(chapterId===9) return "Draw the ray diagram before applying the formula. The diagram helps you decide whether the image is real/virtual, erect/inverted and enlarged/diminished before you calculate.";
+  if(chapterId===10) return "Optical effects in the chapter are easier to remember through cause → path of light → observation. Always explain the physical reason for the colour or vision effect instead of memorising the observation alone.";
+  if(chapterId===11) return "Electricity questions usually become straightforward when you identify the given quantities first, choose the correct relation, substitute with units and then interpret the result.";
+  if(chapterId===12) return "Use the three-direction relationships as a mental model: current creates a magnetic field, a current-carrying conductor in a magnetic field can experience force, and changing magnetic conditions can induce an emf.";
+  if(chapterId===13) return "Think of the environment as a connected system: producers capture energy, consumers transfer it, decomposers recycle materials, and human activities can disturb these flows.";
+  return "Connect this concept to its definition, mechanism, example and application. That gives you enough understanding to answer unfamiliar board questions.";
+}
+
+function renderPhysicsSection(ch){
+  const item=physicsLibrary[ch.id];
+  const host=document.getElementById("physicsTab");
+  if(!item){host.innerHTML=`<div class="exam-prep-card">Select a Physics chapter (9–12) to open its animated illustration studio.</div>`;return;}
+  const diagrams={
+    9:`<svg viewBox="0 0 600 210"><line x1="40" y1="170" x2="560" y2="170" stroke="#475569" stroke-width="2"/><path d="M130 40 Q80 105 130 170" fill="none" stroke="#38bdf8" stroke-width="5"/><circle cx="130" cy="105" r="5" fill="#fff"/><line class="ray" x1="430" y1="75" x2="130" y2="75" stroke="#fbbf24" stroke-width="4"/><line class="ray" x1="130" y1="75" x2="300" y2="140" stroke="#22c55e" stroke-width="4"/><line x1="130" y1="75" x2="300" y2="75" stroke="#a855f7" stroke-width="3"/><text x="25" y="28" fill="#fff" font-size="18">Animated ray path</text></svg>`,
+    10:`<svg viewBox="0 0 600 210"><ellipse cx="300" cy="105" rx="105" ry="55" fill="none" stroke="#38bdf8" stroke-width="4"/><line class="ray" x1="20" y1="65" x2="190" y2="75" stroke="#fbbf24" stroke-width="4"/><line class="ray" x1="20" y1="145" x2="190" y2="135" stroke="#fbbf24" stroke-width="4"/><line x1="410" y1="105" x2="570" y2="105" stroke="#22c55e" stroke-width="4"/><text x="25" y="28" fill="#fff" font-size="18">Eye lens & incoming rays</text></svg>`,
+    11:`<svg viewBox="0 0 600 210"><circle cx="300" cy="105" r="65" fill="none" stroke="#38bdf8" stroke-width="4"/><path class="ray" d="M80 55 H520" fill="none" stroke="#fbbf24" stroke-width="5"/><path class="ray" d="M80 155 H520" fill="none" stroke="#fbbf24" stroke-width="5"/><path d="M245 55 V155 M355 55 V155" stroke="#a855f7" stroke-width="4"/><text x="25" y="28" fill="#fff" font-size="18">Current path in a circuit</text></svg>`,
+    12:`<svg viewBox="0 0 600 210"><line x1="300" y1="25" x2="300" y2="185" stroke="#fff" stroke-width="8"/><circle cx="300" cy="105" r="18" fill="#020617" stroke="#38bdf8" stroke-width="3"/><path class="ray" d="M300 105 C180 35 80 70 35 105 C80 140 180 175 300 105" fill="none" stroke="#22c55e" stroke-width="4"/><path class="ray" d="M300 105 C420 35 520 70 565 105 C520 140 420 175 300 105" fill="none" stroke="#fbbf24" stroke-width="4"/><text x="25" y="28" fill="#fff" font-size="18">Animated magnetic field lines</text></svg>`
+  };
+  host.innerHTML=`<div class="physics-grid"><div class="physics-card"><h4>⚡ ${item[0]}</h4><p style="color:var(--text-muted);margin:.4rem 0 1rem">${item[2]}</p><div class="physics-svg">${diagrams[ch.id]}</div></div>
+  <div class="physics-card"><h4>🎯 How to use this in the exam</h4><p style="color:#cbd5e1;line-height:1.7;margin-top:.5rem">Watch the moving rays/field path, then redraw the diagram yourself. Label every important point, keep the diagram neat, and write the governing formula or rule below it.</p><div class="exam-answer"><strong>Practice rule:</strong> Watch → pause → draw from memory → compare → redraw once.</div></div></div>`;
+}
+
+function escapeHtml(s){return s.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));}
+
+
+function updatePhysicsTabVisibility(ch){
+  const tab=[...document.querySelectorAll('.learning-tab')].find(b=>b.textContent.includes('Physics Illustrations'));
+  const host=document.getElementById('physicsTab');
+  const isPhysics=ch.id>=9 && ch.id<=12;
+  if(tab){tab.style.display=isPhysics?'inline-flex':'none';}
+  if(!isPhysics && tab?.classList.contains('active')){document.querySelector('.learning-tab')?.click();}
+  if(isPhysics) host.classList.add('hidden');
+}
+function getXP(){return Number(localStorage.getItem('scienceXP')||0);}
+function setXP(v){localStorage.setItem('scienceXP',String(Math.max(0,v)));updateTopDashboard();}
+function updateTopDashboard(){
+ const xp=getXP(), level=Math.floor(xp/100)+1, into=xp%100;
+ const completed=allChapters.filter(ch=>{const a=getAttempts(ch.id);return a.some(x=>x.accuracy>=80);}).length;
+ document.getElementById('xpTop').textContent=xp+' XP';document.getElementById('levelTop').textContent='Level '+level;document.getElementById('levelProgressText').textContent=`${into} / 100 XP`;document.getElementById('completedTop').textContent=`${completed} / ${allChapters.length}`;
+ const target=new Date('2027-02-15T00:00:00+05:30'), now=new Date(), diff=Math.max(0,target-now);const days=Math.floor(diff/86400000), hrs=Math.floor(diff%86400000/3600000);document.getElementById('boardCountdown').textContent=`${days}d ${hrs}h`;
+}
+
+function getAttempts(chapterId){return JSON.parse(localStorage.getItem("quizAttempts")||"{}")[chapterId]||[];}
+function getMistakes(chapterId){return JSON.parse(localStorage.getItem("quizMistakes")||"{}")[chapterId]||[];}
+
+function updateKPIs(chapterId){
+  const attempts=getAttempts(chapterId), mistakes=getMistakes(chapterId);
+  const best=attempts.reduce((a,b)=>!a||b.accuracy>a.accuracy||b.accuracy===a.accuracy&&b.timeSpent<a.timeSpent?b:a,null);
+  const mastery=best?Math.round(best.accuracy):0;
+  document.getElementById("masteryKpi").textContent=mastery+"%";
+  document.getElementById("masteryBar").style.width=mastery+"%";
+  document.getElementById("bestScoreKpi").textContent=best?`${best.score}/${best.total}`:"—";
+  document.getElementById("attemptKpi").textContent=attempts.length;
+  document.getElementById("weakKpi").textContent=mistakes.length;
+}
+
+function saveAttempt(chapterId, result){
+  const data=JSON.parse(localStorage.getItem("quizAttempts")||"{}");
+  if(!data[chapterId])data[chapterId]=[];
+  data[chapterId].push(result);
+  data[chapterId]=data[chapterId].slice(-8);
+  localStorage.setItem("quizAttempts",JSON.stringify(data));
+
+  const wrongIds=result.wrongQuestionKeys||[];
+  const mistakes=JSON.parse(localStorage.getItem("quizMistakes")||"{}");
+  const old=mistakes[chapterId]||[];
+  mistakes[chapterId]=[...new Set([...old,...wrongIds])].slice(-25);
+  if(result.score===result.total){
+    mistakes[chapterId]=(mistakes[chapterId]||[]).filter(k=>!result.correctedQuestionKeys.includes(k));
+  }
+  localStorage.setItem("quizMistakes",JSON.stringify(mistakes));
+}
+
+function prepareAdaptiveQuiz(chapter){
+  const base=prepareShuffledQuiz(chapter);
+  const mistakes=new Set(getMistakes(chapter));
+  const priority=base.filter(q=>mistakes.has(q.question));
+  const rest=base.filter(q=>!mistakes.has(q.question));
+  const difficulty=document.getElementById("quizDifficulty")?.value||"all";
+  const countValue=document.getElementById("quizCount")?.value||"10";
+  const filtered=difficulty==="all"?[...priority,...rest]:[...priority,...rest].filter(q=>String(q.difficulty||"medium").toLowerCase()===difficulty);
+  const pool=filtered.length?filtered:[...priority,...rest];
+  const count=countValue==="all"?pool.length:Math.min(parseInt(countValue,10)||10,pool.length);
+  return shuffleArray(pool).slice(0,count);
+}
+
+function searchCurrentChapter(value){
+  const q=value.toLowerCase().trim();
+  document.querySelectorAll("#detailedTab .detail-card").forEach(card=>{
+    card.style.display=(!q||card.dataset.search.includes(q))?"":"none";
+  });
+}
+
+function renderAttemptHistory(chapterId){
+  const attempts=getAttempts(chapterId).slice().reverse().slice(0,3);
+  document.getElementById("attemptHistory").innerHTML=attempts.length?attempts.map((a,i)=>`<div class="attempt"><strong>Attempt ${attempts.length-i}</strong><br>${a.score}/${a.total} · ${a.accuracy}%<br><small>${a.timeSpent}s</small></div>`).join(""):`<div class="attempt">No previous attempts yet.</div>`;
+}
+
+/* Replace quiz start with adaptive version */
+const _oldStartQuizGame = startQuizGame;
+startQuizGame = function(){
+  playSound('click');
+  const chapter=allChapters[currentChapterIndex];
+  currentShuffledQuestions=prepareAdaptiveQuiz(chapter);
+  userAnswers=[];
+  document.getElementById("startQuizBtn").classList.add("hidden");
+  document.getElementById("quizGameArea").classList.remove("hidden");
+  document.getElementById("quizSummary").classList.add("hidden");
+  currentQuestionIndex=0; score=0; startTime=Date.now();
+  const oldTimer=quizTimerInterval;if(oldTimer)clearInterval(oldTimer);
+  quizTimerInterval=setInterval(()=>{elapsedTime=((Date.now()-startTime)/1000).toFixed(1);document.getElementById("quizTimer").textContent=`${elapsedTime}s`;},100);
+  renderGameQuestion();
+};
+
+const _oldEndQuizGame=endQuizGame;
+endQuizGame=function(){
+  clearInterval(quizTimerInterval);playSound('victory');
+  document.getElementById("quizGameArea").classList.add("hidden");
+  document.getElementById("quizSummary").classList.remove("hidden");
+  document.getElementById("startQuizBtn").classList.remove("hidden");
+  const total=currentShuffledQuestions.length, accuracy=((score/total)*100).toFixed(0);
+  let stars=accuracy>=80?3:accuracy>=50?2:accuracy>=30?1:0;
+  const chapterId=allChapters[currentChapterIndex].id;
+  let starsData=JSON.parse(localStorage.getItem("chapterStars")||"{}");
+  if((starsData[chapterId]||0)<stars){starsData[chapterId]=stars;localStorage.setItem("chapterStars",JSON.stringify(starsData));}
+  document.getElementById("finalScoreText").textContent=`Final Score: ${score} / ${total} (${accuracy}%)`;
+  document.getElementById("finalTimeText").textContent=`Completion Time: ${elapsedTime}s`;
+  document.getElementById("starsEarnedText").textContent=`Best mastery: ${'⭐'.repeat(stars)} (${stars}/3 Stars)`;
+  renderAnalysisAndReview();
+
+  const wrongKeys=userAnswers.filter(a=>!a.isCorrect).map(a=>a.question);
+  const correctKeys=userAnswers.filter(a=>a.isCorrect).map(a=>a.question);
+  saveAttempt(chapterId,{score,total,accuracy:Number(accuracy),timeSpent:Number(elapsedTime),wrongQuestionKeys:wrongKeys,correctedQuestionKeys:correctKeys,at:new Date().toISOString()});
+  const xpGain=Math.max(10,score*15+(accuracy>=80?25:0)); setXP(getXP()+xpGain);
+  saveLeaderboardScore(chapterId,{studentName:studentName||"Student",score,accuracy:Number(accuracy),timeSpent:Number(elapsedTime)});
+  renderAttemptHistory(chapterId);updateKPIs(chapterId);renderSagaMap();renderLeaderboard();
+  const quote=motivationalQuotes[Math.floor(Math.random()*motivationalQuotes.length)];
+  document.getElementById("motivationBox").innerHTML=`<strong style="color:var(--neon-cyan)">💙 Keep going</strong><br><span style="color:#e2e8f0">“${quote}”</span>${score<total?`<p style="color:var(--text-muted);margin-top:.5rem">Your next retake will prioritize questions you missed, so your practice becomes smarter each time.</p>`:"<p style='color:var(--text-muted);margin-top:.5rem'>Excellent. Try a mixed revision session next to make the knowledge stick.</p>"}`;
+};
+
+const _oldSaveLeaderboardScore=saveLeaderboardScore;
+saveLeaderboardScore=function(chapterId,entry){
+  let boards=JSON.parse(localStorage.getItem("chapterLeaderboards")||"{}");
+  if(!boards[chapterId])boards[chapterId]=[];
+  const name=entry.studentName||"Student";
+  const existing=boards[chapterId].find(x=>x.studentName===name);
+  if(existing){
+    const better=entry.score>existing.score || (entry.score===existing.score && entry.timeSpent<existing.timeSpent);
+    if(better)Object.assign(existing,entry);
+  } else boards[chapterId].push(entry);
+  boards[chapterId].sort((a,b)=>b.score-a.score||a.timeSpent-b.timeSpent);
+  boards[chapterId]=boards[chapterId].slice(0,10);
+  localStorage.setItem("chapterLeaderboards",JSON.stringify(boards));
+};
+
+/* Enhance chapter loading after the original function exists */
+const _oldLoadChapter=loadChapter;
+loadChapter=function(idx){
+  _oldLoadChapter(idx);
+  const ch=allChapters[idx];
+  renderDetailedNotes(ch);renderPhysicsSection(ch);updatePhysicsTabVisibility(ch);
+  updateKPIs(ch.id);renderAttemptHistory(ch.id);
+};
+
+/* Keep the curriculum strictly at chapters 1–13. */
+allChapters.splice(13);
+
+    window.onload = function(){ initApp(); updateTopDashboard(); setInterval(updateTopDashboard,60000); };
   </script>
+
+<script>
+(function(){
+ const controls=document.getElementById('quizControls');
+ const start=document.getElementById('startQuizBtn');
+ if(!controls||!start)return;
+ const original=startQuizGame;
+ startQuizGame=function(){controls.classList.add('hidden'); original();};
+ const originalEnd=endQuizGame;
+ endQuizGame=function(){originalEnd(); controls.classList.remove('hidden');};
+})();
+</script>
 </body>
 </html>
